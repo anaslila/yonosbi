@@ -8,12 +8,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Yono SBI" />
   <meta name="application-name" content="Yono SBI" />
-  <meta name="description" content="YONO SBI - Internet Banking Portal (Unofficial UI Demonstration Prototype)" />
+  <meta name="description" content="Yono SBI - Personal & Retail Internet Banking Portal" />
   <title>Yono SBI - Internet Banking</title>
 
-  <!-- Embedded SVG Favicon & Apple Touch Icon using reference branding colors -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%234a154b'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%2300a9e0'/%3E%3Ccircle cx='32' cy='24' r='4' fill='%234a154b'/%3E%3Crect x='30' y='26' width='4' height='12' fill='%234a154b'/%3E%3Ctext x='32' y='52' font-family='Arial,sans-serif' font-weight='bold' font-size='13' fill='%23ffffff' text-anchor='middle'%3EYONO%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%234a154b'/%3E%3Ccircle cx='90' cy='68' r='32' fill='%2300a9e0'/%3E%3Ccircle cx='90' cy='68' r='11' fill='%234a154b'/%3E%3Crect x='84' y='72' width='12' height='34' fill='%234a154b'/%3E%3Ctext x='90' y='142' font-family='Arial,sans-serif' font-weight='bold' font-size='34' fill='%23ffffff' text-anchor='middle'%3EYONO SBI%3C/text%3E%3C/svg%3E" />
+  <!-- Favicon & Apple Touch Icon -->
+  <link rel="icon" type="image/png" href="https://odishatazanews.com/wp-content/uploads/2023/07/unnamed.png" />
+  <link rel="apple-touch-icon" href="https://odishatazanews.com/wp-content/uploads/2023/07/unnamed.png" />
 
   <style>
     /* ==========================================================================
@@ -112,37 +112,130 @@
     }
 
     /* ==========================================================================
-       3. TOP HEADER, DEMO IDENTIFICATION STRIP & A/C BALANCE BAR
+       3. LOGIN / PIN GATE SCREEN (6-BOX NUMERIC KEYPAD FRIENDLY)
        ========================================================================== */
-    .demo-banner {
-      background-color: #fff3cd;
-      border-bottom: 1px solid #d4a72c;
-      color: #4d3800;
-      padding: 5px 12px;
-      font-size: 12px;
+    .auth-screen-wrap {
+      min-height: 100vh;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      background-color: var(--bg-page);
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+    }
+
+    .auth-topbar {
+      background-color: var(--sbi-navy);
+      color: #ffffff;
+      border-bottom: 3px solid var(--sbi-cyan);
+      padding: 10px 16px;
+    }
+
+    .auth-topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding-top: calc(5px + var(--safe-top));
+      gap: 12px;
     }
 
-    .demo-badge {
-      display: inline-block;
-      background-color: #8a5300;
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .auth-logo-img {
+      width: 38px;
+      height: 38px;
+      object-fit: cover;
+      border: 1px solid #ffffff;
+      background-color: #ffffff;
+      display: block;
+    }
+
+    .auth-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+
+    .auth-box {
+      width: 100%;
+      max-width: 460px;
+      background-color: #ffffff;
+      border: 1px solid var(--border-dark);
+    }
+
+    .auth-box-header {
+      background-color: var(--sbi-blue);
       color: #ffffff;
-      font-weight: bold;
-      font-size: 11px;
-      padding: 2px 6px;
-      letter-spacing: 0.4px;
-      margin-right: 6px;
-      border: 1px solid #5e3800;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--sbi-navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
+    .auth-box-header h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .auth-box-body {
+      padding: 16px;
+    }
+
+    .welcome-banner-box {
+      background-color: var(--sbi-blue-tint);
+      border: 1px solid var(--border-mid);
+      border-left: 4px solid var(--sbi-blue);
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      font-weight: bold;
+      color: var(--sbi-navy);
+    }
+
+    .pin-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      max-width: 330px;
+      margin: 6px 0 4px 0;
+    }
+
+    .pin-digit-box {
+      width: 100%;
+      height: 44px;
+      text-align: center;
+      font-family: var(--font-main);
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--sbi-navy);
+      background-color: #ffffff;
+      border: 1px solid var(--border-dark);
+      border-radius: 0;
+      padding: 0;
+      -moz-appearance: textfield;
+    }
+
+    .pin-digit-box:focus {
+      border: 2px solid var(--sbi-blue);
+      background-color: #f4f8ff;
+      outline: none;
+    }
+
+    /* ==========================================================================
+       4. TOP HEADER, BRANDING & A/C BALANCE BAR
+       ========================================================================== */
     .portal-header {
       background-color: var(--bg-surface);
       border-bottom: 2px solid var(--sbi-blue);
+      padding-top: var(--safe-top);
     }
 
     .header-inner {
@@ -163,14 +256,22 @@
     }
 
     .brand-icon-wrap {
-      width: 40px;
-      height: 40px;
-      background-color: var(--sbi-yono-accent);
-      border: 1px solid #350d36;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border-dark);
+      background-color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .brand-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .brand-title-group h1 {
@@ -190,7 +291,7 @@
       margin-top: 2px;
     }
 
-    /* Top A/C Balance & Customer Summary Strip (Matching Reference Top Balance Layout) */
+    /* Top A/C Balance & Customer Summary Strip */
     .header-account-strip {
       display: flex;
       flex-wrap: wrap;
@@ -242,13 +343,14 @@
       background: #ffffff;
       border: 1px solid var(--border-mid);
       color: var(--sbi-navy);
-      padding: 2px 6px;
+      padding: 2px 7px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 4px;
       font-size: 11px;
       font-family: var(--font-main);
+      font-weight: bold;
     }
 
     .icon-btn-inline:hover {
@@ -256,8 +358,26 @@
       border-color: var(--sbi-blue);
     }
 
+    .btn-logout-top {
+      background-color: #a61c1c;
+      border: 1px solid #751010;
+      color: #ffffff;
+      padding: 6px 11px;
+      font-family: var(--font-main);
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-logout-top:hover {
+      background-color: #851414;
+    }
+
     /* ==========================================================================
-       4. PRIMARY GOVERNMENT PORTAL NAVIGATION (DESKTOP HORIZONTAL + MOBILE MENU)
+       5. PRIMARY GOVERNMENT PORTAL NAVIGATION (DESKTOP HORIZONTAL + MOBILE MENU)
        ========================================================================== */
     .main-nav-bar {
       background-color: var(--sbi-navy);
@@ -419,7 +539,7 @@
     }
 
     /* ==========================================================================
-       5. MAIN LAYOUT CONTAINER & BOXY GOVERNMENT PORTAL PANELS
+       6. MAIN LAYOUT CONTAINER & BOXY GOVERNMENT PORTAL PANELS
        ========================================================================== */
     .main-wrapper {
       max-width: 1260px;
@@ -498,7 +618,7 @@
       border: 1px solid var(--border-light);
       padding: 7px 10px;
       text-align: left;
-      vertical-align: top;
+      vertical-align: middle;
     }
 
     .kv-table th {
@@ -556,7 +676,7 @@
     }
 
     /* ==========================================================================
-       6. INTERNAL NOTIFICATION SYSTEM (NO BROWSER ALERTS)
+       7. INTERNAL NOTIFICATION SYSTEM (NO BROWSER ALERTS)
        ========================================================================== */
     .notification-dock {
       max-width: 1260px;
@@ -640,7 +760,7 @@
     }
 
     /* ==========================================================================
-       7. GOVERNMENT PORTAL BUTTONS (RECTANGULAR, PRESS STATE, SPINNER)
+       8. GOVERNMENT PORTAL BUTTONS (RECTANGULAR, PRESS STATE, SPINNER)
        ========================================================================== */
     .btn {
       display: inline-flex;
@@ -726,7 +846,7 @@
     }
 
     /* ==========================================================================
-       8. FORMS & INPUT CONTROLS (BOXY, LABELED, INLINE VALIDATION)
+       9. FORMS & INPUT CONTROLS (BOXY, LABELED, INLINE VALIDATION)
        ========================================================================== */
     .form-grid {
       display: grid;
@@ -813,7 +933,7 @@
     }
 
     /* ==========================================================================
-       9. CUSTOM ACCESSIBLE SEARCHABLE & SORTABLE GOVERNMENT DROPDOWN
+       10. CUSTOM ACCESSIBLE SEARCHABLE & SORTABLE GOVERNMENT DROPDOWN
        ========================================================================== */
     .sbi-dropdown {
       position: relative;
@@ -975,7 +1095,7 @@
     }
 
     /* ==========================================================================
-       10. TRADITIONAL BORDERED DATA TABLES, SEARCH & PAGINATION
+       11. TRADITIONAL BORDERED DATA TABLES, SEARCH & PAGINATION
        ========================================================================== */
     .table-controls {
       display: flex;
@@ -1103,7 +1223,7 @@
     }
 
     /* ==========================================================================
-       11. GOVERNMENT-STYLE MODAL DIALOG WINDOWS
+       12. GOVERNMENT-STYLE MODAL DIALOG WINDOWS
        ========================================================================== */
     .modal-backdrop {
       display: none;
@@ -1176,7 +1296,7 @@
     }
 
     /* ==========================================================================
-       12. SECTION TABS (WITHIN MODULES) & ACCORDION FAQ
+       13. SECTION TABS & ACCORDION FAQ
        ========================================================================== */
     .sub-tabs {
       display: flex;
@@ -1247,7 +1367,7 @@
     }
 
     /* ==========================================================================
-       13. FOOTER & PRINT STYLES
+       14. FOOTER & PRINT STYLES
        ========================================================================== */
     .portal-footer {
       background-color: var(--sbi-navy);
@@ -1284,7 +1404,7 @@
     }
 
     /* ==========================================================================
-       14. RESPONSIVE MEDIA QUERIES (TABLET & SMARTPHONE)
+       15. RESPONSIVE MEDIA QUERIES (TABLET & SMARTPHONE)
        ========================================================================== */
     @media (max-width: 960px) {
       .grid-3, .grid-4 {
@@ -1349,7 +1469,7 @@
     }
 
     @media print {
-      .demo-banner, .main-nav-bar, .utility-bar, .notification-dock, .btn, .table-controls, .table-footer, .portal-footer, .no-print {
+      .main-nav-bar, .utility-bar, .notification-dock, .btn, .table-controls, .table-footer, .portal-footer, .no-print, .btn-logout-top {
         display: none !important;
       }
       body {
@@ -1370,15 +1490,6 @@
        ======================================================================== -->
   <svg xmlns="http://www.w3.org/2000/svg" class="sr-only" aria-hidden="true">
     <defs>
-      <symbol id="ico-bank" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
-        <polygon points="12 3 2 8 22 8 12 3"></polygon>
-        <line x1="5" y1="8" x2="5" y2="18"></line>
-        <line x1="10" y1="8" x2="10" y2="18"></line>
-        <line x1="14" y1="8" x2="14" y2="18"></line>
-        <line x1="19" y1="8" x2="19" y2="18"></line>
-        <line x1="2" y1="18" x2="22" y2="18"></line>
-        <line x1="1" y1="21" x2="23" y2="21"></line>
-      </symbol>
       <symbol id="ico-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
         <rect x="3" y="3" width="8" height="8"></rect>
         <rect x="13" y="3" width="8" height="5"></rect>
@@ -1462,225 +1573,253 @@
       <symbol id="ico-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
         <polyline points="6 9 12 15 18 9"></polyline>
       </symbol>
+      <symbol id="ico-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+        <polyline points="16 17 21 12 16 7"></polyline>
+        <line x1="21" y1="12" x2="9" y2="12"></line>
+      </symbol>
+      <symbol id="ico-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+        <rect x="4" y="11" width="16" height="10"></rect>
+        <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+      </symbol>
     </defs>
   </svg>
 
   <!-- ========================================================================
-       UNOFFICIAL PROTOTYPE NOTICE STRIP (CLEARLY IDENTIFIES DEMO BOUNDARY)
+       AUTHENTICATION / 6-DIGIT MPIN GATE VIEW
        ======================================================================== -->
-  <div class="demo-banner" role="region" aria-label="Prototype Notice">
-    <div>
-      <span class="demo-badge">UNOFFICIAL DEMO</span>
-      <span>Yono SBI Internet Banking UI Prototype (v1.0 | Build 09.12.26.04.25.p) — Simulated customer records and local ledger only. Do not enter real banking credentials.</span>
-    </div>
-    <div>
-      <button type="button" class="icon-btn-inline" id="btn-install-guide">
-        <svg width="13" height="13" aria-hidden="true"><use href="#ico-info"></use></svg>
-        Add to Home Screen Info
-      </button>
-    </div>
+  <div id="auth-view" class="auth-screen-wrap" style="display:none;">
+    <header class="auth-topbar">
+      <div class="auth-topbar-inner">
+        <div class="auth-brand">
+          <img src="https://odishatazanews.com/wp-content/uploads/2023/07/unnamed.png" alt="Yono SBI Logo" class="auth-logo-img" />
+          <div>
+            <div style="font-size:16px; font-weight:bold;">YONO SBI</div>
+            <div style="font-size:11px; color:#c8d8f0;">Personal &amp; Retail Internet Banking</div>
+          </div>
+        </div>
+        <div style="font-size:11.5px; color:#d9e4f5;">Version 1.0 | Build 09.12.26.04.40.PO</div>
+      </div>
+    </header>
+
+    <div id="auth-notification-dock" class="notification-dock" role="region" aria-label="Login Notifications" aria-live="polite"></div>
+
+    <main class="auth-main">
+      <section class="auth-box" aria-labelledby="auth-box-heading">
+        <div class="auth-box-header">
+          <h1 id="auth-box-heading">Internet Banking Login</h1>
+          <svg width="16" height="16" aria-hidden="true"><use href="#ico-lock"></use></svg>
+        </div>
+        <div class="auth-box-body" id="auth-box-content"></div>
+      </section>
+    </main>
+
+    <footer class="portal-footer">
+      <div class="footer-inner">
+        <div>
+          <strong>Yono SBI — Internet Banking Portal</strong><br />
+          <span>Version 1.0 | Build 09.12.26.04.40.PO | Personal &amp; Retail Banking Services</span>
+        </div>
+        <div class="footer-links">
+          <button type="button" id="auth-install-btn">Add to Home Screen Guide</button>
+        </div>
+      </div>
+    </footer>
   </div>
 
   <!-- ========================================================================
-       PORTAL HEADER WITH BRANDING & TOP A/C BALANCE STRIP
+       AUTHENTICATED BANKING PORTAL SHELL
        ======================================================================== -->
-  <header class="portal-header">
-    <div class="header-inner">
-      <div class="brand-block">
-        <div class="brand-icon-wrap" aria-hidden="true">
-          <!-- Custom SVG emblem inspired by YONO SBI keyhole mark -->
-          <svg width="26" height="26" viewBox="0 0 32 32">
-            <circle cx="16" cy="12" r="8" fill="#00a9e0" />
-            <circle cx="16" cy="12" r="3" fill="#5c195e" />
-            <rect x="14.5" y="13" width="3" height="9" fill="#5c195e" />
-            <text x="16" y="29" font-family="Arial, sans-serif" font-weight="bold" font-size="7.5" fill="#ffffff" text-anchor="middle">YONO</text>
-          </svg>
+  <div id="portal-shell" style="display:none;">
+    <header class="portal-header">
+      <div class="header-inner">
+        <div class="brand-block">
+          <div class="brand-icon-wrap">
+            <img src="https://odishatazanews.com/wp-content/uploads/2023/07/unnamed.png" alt="Yono SBI Logo" />
+          </div>
+          <div class="brand-title-group">
+            <h1>YONO SBI</h1>
+            <div class="brand-subtitle">Personal &amp; Retail Internet Banking | Version 1.0 (Build 09.12.26.04.40.PO)</div>
+          </div>
         </div>
-        <div class="brand-title-group">
-          <h1>
-            <span>YONO SBI</span>
-            <span style="font-size:11px; font-weight:bold; background:#e8eef7; color:#162b52; border:1px solid #b4bfcc; padding:1px 6px;">DEMO PORTAL</span>
-          </h1>
-          <div class="brand-subtitle">Personal &amp; Retail Internet Banking Interface | Version 1.0 (Build 09.12.26.04.25.p)</div>
-        </div>
-      </div>
 
-      <!-- Top A/C Number & A/C Balance Summary Strip -->
-      <div class="header-account-strip" role="region" aria-label="Primary Account Balance Summary">
-        <div class="strip-cell">
-          <span class="strip-label">Welcome Customer</span>
-          <span class="strip-value" id="hdr-cust-name">Devesh Kulkarni (CIF: 89412034812)</span>
-        </div>
-        <div class="strip-cell">
-          <span class="strip-label">Primary A/C No.</span>
-          <span class="strip-value" id="hdr-ac-number">XXXXXXXX5045</span>
-        </div>
-        <div class="strip-cell">
-          <span class="strip-label">A/C Balance (Simulated)</span>
-          <div class="strip-balance-row">
-            <span class="strip-balance-amount" id="hdr-ac-balance">INR 51,867.38</span>
-            <button type="button" class="icon-btn-inline" id="btn-toggle-top-bal" aria-pressed="false" title="Show or Hide Account Balance">
-              <svg width="13" height="13" aria-hidden="true"><use id="ico-top-bal-use" href="#ico-eye-off"></use></svg>
-              <span id="lbl-top-bal-toggle">Hide</span>
+        <!-- Top Customer Name, A/C Number, A/C Balance & Logout Strip -->
+        <div class="header-account-strip" role="region" aria-label="Primary Account Balance Summary">
+          <div class="strip-cell">
+            <span class="strip-label">Welcome Customer</span>
+            <div class="strip-balance-row">
+              <span class="strip-value" id="hdr-cust-name">Devesh Kulkarni (CIF: 89412034812)</span>
+              <button type="button" class="icon-btn-inline" id="btn-quick-edit-name" title="Edit Customer Name">Edit</button>
+            </div>
+          </div>
+          <div class="strip-cell">
+            <span class="strip-label">Primary A/C No.</span>
+            <span class="strip-value" id="hdr-ac-number">XXXXXXXX5045</span>
+          </div>
+          <div class="strip-cell">
+            <span class="strip-label">A/C Balance</span>
+            <div class="strip-balance-row">
+              <span class="strip-balance-amount" id="hdr-ac-balance">INR 51,867.38</span>
+              <button type="button" class="icon-btn-inline" id="btn-toggle-top-bal" aria-pressed="false" title="Show or Hide Account Balance">
+                <svg width="13" height="13" aria-hidden="true"><use id="ico-top-bal-use" href="#ico-eye-off"></use></svg>
+                <span id="lbl-top-bal-toggle">Hide</span>
+              </button>
+            </div>
+          </div>
+          <div class="strip-cell" style="justify-content:center;">
+            <button type="button" class="btn-logout-top" id="btn-portal-logout" title="Logout from Internet Banking">
+              <svg width="14" height="14" aria-hidden="true"><use href="#ico-logout"></use></svg>
+              Logout
             </button>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- ======================================================================
-         PRIMARY HORIZONTAL NAVIGATION BAR (10 MODULES + SUBMENUS)
-         ====================================================================== -->
-    <nav class="main-nav-bar" aria-label="Main Banking Navigation">
-      <div class="nav-container">
-        <div class="mobile-nav-header">
-          <span class="mobile-current-label" id="mobile-active-title">Menu: Dashboard</span>
-          <button type="button" class="btn btn-sm" id="btn-mobile-menu" aria-expanded="false" aria-controls="primary-nav-list">
-            <svg width="15" height="15" aria-hidden="true"><use href="#ico-menu"></use></svg>
-            Navigation
-          </button>
+      <!-- PRIMARY HORIZONTAL NAVIGATION BAR (10 MODULES + SUBMENUS) -->
+      <nav class="main-nav-bar" aria-label="Main Banking Navigation">
+        <div class="nav-container">
+          <div class="mobile-nav-header">
+            <span class="mobile-current-label" id="mobile-active-title">Menu: Dashboard</span>
+            <button type="button" class="btn btn-sm" id="btn-mobile-menu" aria-expanded="false" aria-controls="primary-nav-list">
+              <svg width="15" height="15" aria-hidden="true"><use href="#ico-menu"></use></svg>
+              Navigation
+            </button>
+          </div>
+
+          <ul class="nav-list" id="primary-nav-list" role="menubar">
+            <li class="nav-item active" role="none" data-nav="dashboard">
+              <button type="button" class="nav-btn" role="menuitem" aria-current="page" data-route="dashboard">
+                <svg width="14" height="14" aria-hidden="true"><use href="#ico-dashboard"></use></svg>
+                Dashboard
+              </button>
+            </li>
+
+            <li class="nav-item" role="none" data-nav="accounts">
+              <button type="button" class="nav-btn" role="menuitem" aria-haspopup="true" aria-expanded="false" data-route="accounts">
+                <svg width="14" height="14" aria-hidden="true"><use href="#ico-accounts"></use></svg>
+                Accounts
+                <svg width="11" height="11" aria-hidden="true"><use href="#ico-chevron-down"></use></svg>
+              </button>
+              <ul class="nav-submenu" role="menu" aria-label="Accounts Submenu">
+                <li role="none"><button type="button" class="submenu-btn" role="menuitem" data-route="accounts" data-sub="overview">Account Summary &amp; Details</button></li>
+                <li role="none"><button type="button" class="submenu-btn" role="menuitem" data-route="accounts" data-sub="nominee">Nominee &amp; Branch Information</button></li>
+              </ul>
+            </li>
+
+            <li class="nav-item" role="none" data-nav="transfer">
+              <button type="button" class="nav-btn" role="menuitem" aria-haspopup="true" aria-expanded="false" data-route="transfer">
+                <svg width="14" height="14" aria-hidden="true"><use href="#ico-transfer"></use></svg>
+                Fund Transfer
+                <svg width="11" height="11" aria-hidden="true"><use href="#ico-chevron-down"></use></svg>
+              </button>
+              <ul class="nav-submenu" role="menu" aria-label="Fund Transfer Submenu">
+                <li role="none"><button type="button" class="submenu-btn" role="menuitem" data-route="transfer" data-sub="initiate">Initiate Fund Transfer</button></li>
+                <li role="none"><button type="button" class="submenu-btn" role="menuitem" data-route="transfer" data-sub="beneficiaries">Manage Beneficiaries</button></li>
+              </ul>
+            </li>
+
+            <li class="nav-item" role="none" data-nav="payments">
+              <button type="button" class="nav-btn" role="menuitem" aria-haspopup="true" aria-expanded="false" data-route="payments">
+                <svg width="14" height="14" aria-hidden="true"><use href="#ico-payments"></use></svg>
+                Payments
+                <svg width="11" height="11" aria-hidden="true"><use href="#ico-chevron-down"></use></svg>
+              </button>
+              <ul class="nav-submenu" role="menu" aria-label="Payments Submenu">
+                <li role="none"><button type="button" class="submenu-btn" role="menuitem" data-route="payments" data-sub="paybill">Utility &amp; Recharge Payment</button></li>
+                <li role="none"><button type="button" class="submenu-btn" role="menuitem" data-route="payments" data-sub="billhistory">Bill Payment History</button></li>
+              </ul>
+            </li>
+
+            <li class="nav-item" role="none" data-nav="deposits">
+              <button type="button" class="nav-btn" role="menuitem" aria-haspopup="true" aria-expanded="false" data-route="deposits">
+                <svg width="14" height="14" aria-hidden="true"><use href="#ico-deposits"></use></svg>
+                Deposits
+                <svg width="11" height="11" aria-hidden="true"><use href="#ico-chevron-down"></use></svg>
+              </button>
+              <ul class="nav-submenu" role="menu" aria-label="Deposits Submenu">
+                <li role="none"><button type="button" class="submenu-btn" role="menuitem" data-route="deposits" data-sub="summary">Fixed &amp; Recurring Deposits</button></li>
+                <li role="none"><button type="button" class="submenu-btn" role="menuitem" data-route="deposits" data-sub="calculator">FD / RD Maturity Calculator</button></li>
+              </ul>
+            </li>
+
+            <li class="nav-item" role="none" data-nav="cards">
+              <button type="button" class="nav-btn" role="menuitem" data-route="cards">
+                <svg width="14" height="14" aria-hidden="true"><use href="#ico-cards"></use></svg>
+                Cards
+              </button>
+            </li>
+
+            <li class="nav-item" role="none" data-nav="services">
+              <button type="button" class="nav-btn" role="menuitem" data-route="services">
+                <svg width="14" height="14" aria-hidden="true"><use href="#ico-services"></use></svg>
+                Services
+              </button>
+            </li>
+
+            <li class="nav-item" role="none" data-nav="statements">
+              <button type="button" class="nav-btn" role="menuitem" data-route="statements">
+                <svg width="14" height="14" aria-hidden="true"><use href="#ico-statements"></use></svg>
+                Statements
+              </button>
+            </li>
+
+            <li class="nav-item" role="none" data-nav="profile">
+              <button type="button" class="nav-btn" role="menuitem" data-route="profile">
+                <svg width="14" height="14" aria-hidden="true"><use href="#ico-profile"></use></svg>
+                Profile
+              </button>
+            </li>
+
+            <li class="nav-item" role="none" data-nav="help">
+              <button type="button" class="nav-btn" role="menuitem" data-route="help">
+                <svg width="14" height="14" aria-hidden="true"><use href="#ico-help"></use></svg>
+                Help &amp; Support
+              </button>
+            </li>
+          </ul>
         </div>
+      </nav>
 
-        <ul class="nav-list" id="primary-nav-list" role="menubar">
-          <li class="nav-item active" role="none" data-nav="dashboard">
-            <button type="button" class="nav-btn" role="menuitem" aria-current="page" data-route="dashboard">
-              <svg width="14" height="14" aria-hidden="true"><use href="#ico-dashboard"></use></svg>
-              Dashboard
-            </button>
-          </li>
-
-          <li class="nav-item" role="none" data-nav="accounts">
-            <button type="button" class="nav-btn" role="menuitem" aria-haspopup="true" aria-expanded="false" data-route="accounts">
-              <svg width="14" height="14" aria-hidden="true"><use href="#ico-accounts"></use></svg>
-              Accounts
-              <svg width="11" height="11" aria-hidden="true"><use href="#ico-chevron-down"></use></svg>
-            </button>
-            <ul class="nav-submenu" role="menu" aria-label="Accounts Submenu">
-              <li role="none"><button type="button" class="submenu-btn" role="menuitem" data-route="accounts" data-sub="overview">Account Summary &amp; Details</button></li>
-              <li role="none"><button type="button" class="submenu-btn" role="menuitem" data-route="accounts" data-sub="nominee">Nominee &amp; Branch Information</button></li>
-            </ul>
-          </li>
-
-          <li class="nav-item" role="none" data-nav="transfer">
-            <button type="button" class="nav-btn" role="menuitem" aria-haspopup="true" aria-expanded="false" data-route="transfer">
-              <svg width="14" height="14" aria-hidden="true"><use href="#ico-transfer"></use></svg>
-              Fund Transfer
-              <svg width="11" height="11" aria-hidden="true"><use href="#ico-chevron-down"></use></svg>
-            </button>
-            <ul class="nav-submenu" role="menu" aria-label="Fund Transfer Submenu">
-              <li role="none"><button type="button" class="submenu-btn" role="menuitem" data-route="transfer" data-sub="initiate">Initiate Simulated Transfer</button></li>
-              <li role="none"><button type="button" class="submenu-btn" role="menuitem" data-route="transfer" data-sub="beneficiaries">Manage Beneficiaries</button></li>
-            </ul>
-          </li>
-
-          <li class="nav-item" role="none" data-nav="payments">
-            <button type="button" class="nav-btn" role="menuitem" aria-haspopup="true" aria-expanded="false" data-route="payments">
-              <svg width="14" height="14" aria-hidden="true"><use href="#ico-payments"></use></svg>
-              Payments
-              <svg width="11" height="11" aria-hidden="true"><use href="#ico-chevron-down"></use></svg>
-            </button>
-            <ul class="nav-submenu" role="menu" aria-label="Payments Submenu">
-              <li role="none"><button type="button" class="submenu-btn" role="menuitem" data-route="payments" data-sub="paybill">Utility &amp; Recharge Payment</button></li>
-              <li role="none"><button type="button" class="submenu-btn" role="menuitem" data-route="payments" data-sub="billhistory">Bill Payment History</button></li>
-            </ul>
-          </li>
-
-          <li class="nav-item" role="none" data-nav="deposits">
-            <button type="button" class="nav-btn" role="menuitem" aria-haspopup="true" aria-expanded="false" data-route="deposits">
-              <svg width="14" height="14" aria-hidden="true"><use href="#ico-deposits"></use></svg>
-              Deposits
-              <svg width="11" height="11" aria-hidden="true"><use href="#ico-chevron-down"></use></svg>
-            </button>
-            <ul class="nav-submenu" role="menu" aria-label="Deposits Submenu">
-              <li role="none"><button type="button" class="submenu-btn" role="menuitem" data-route="deposits" data-sub="summary">Fixed &amp; Recurring Deposits</button></li>
-              <li role="none"><button type="button" class="submenu-btn" role="menuitem" data-route="deposits" data-sub="calculator">FD / RD Maturity Calculator</button></li>
-            </ul>
-          </li>
-
-          <li class="nav-item" role="none" data-nav="cards">
-            <button type="button" class="nav-btn" role="menuitem" data-route="cards">
-              <svg width="14" height="14" aria-hidden="true"><use href="#ico-cards"></use></svg>
-              Cards
-            </button>
-          </li>
-
-          <li class="nav-item" role="none" data-nav="services">
-            <button type="button" class="nav-btn" role="menuitem" data-route="services">
-              <svg width="14" height="14" aria-hidden="true"><use href="#ico-services"></use></svg>
-              Services
-            </button>
-          </li>
-
-          <li class="nav-item" role="none" data-nav="statements">
-            <button type="button" class="nav-btn" role="menuitem" data-route="statements">
-              <svg width="14" height="14" aria-hidden="true"><use href="#ico-statements"></use></svg>
-              Statements
-            </button>
-          </li>
-
-          <li class="nav-item" role="none" data-nav="profile">
-            <button type="button" class="nav-btn" role="menuitem" data-route="profile">
-              <svg width="14" height="14" aria-hidden="true"><use href="#ico-profile"></use></svg>
-              Profile
-            </button>
-          </li>
-
-          <li class="nav-item" role="none" data-nav="help">
-            <button type="button" class="nav-btn" role="menuitem" data-route="help">
-              <svg width="14" height="14" aria-hidden="true"><use href="#ico-help"></use></svg>
-              Help &amp; Support
-            </button>
-          </li>
-        </ul>
-      </div>
-    </nav>
-
-    <!-- Utility Breadcrumb & Session Bar -->
-    <div class="utility-bar">
-      <div class="utility-inner">
-        <div class="breadcrumb" aria-label="Breadcrumb">
-          <span>You are here:</span>
-          <span>Yono SBI</span>
-          <span>&gt;</span>
-          <strong id="breadcrumb-current">Dashboard</strong>
-        </div>
-        <div class="utility-meta">
-          <span>Branch: <strong>Andheri West (Code: 00412)</strong></span>
-          <span>Last Simulated Login: <strong id="util-last-login">09-Dec-2026 16:10:04 IST</strong></span>
-          <button type="button" class="icon-btn-inline" id="btn-reset-demo-data" title="Reset simulated ledger and balances to default values">
-            Reset Demo Ledger
-          </button>
+      <!-- Utility Breadcrumb & Session Bar -->
+      <div class="utility-bar">
+        <div class="utility-inner">
+          <div class="breadcrumb" aria-label="Breadcrumb">
+            <span>You are here:</span>
+            <span>Yono SBI</span>
+            <span>&gt;</span>
+            <strong id="breadcrumb-current">Dashboard</strong>
+          </div>
+          <div class="utility-meta">
+            <span>Branch: <strong>Andheri West (Code: 00412)</strong></span>
+            <span>Last Login: <strong id="util-last-login">09-Dec-2026 16:40:00 IST</strong></span>
+            <button type="button" class="icon-btn-inline" id="btn-install-guide">Add to Home Screen</button>
+          </div>
         </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- ========================================================================
-       INTERNAL ACCESSIBLE NOTIFICATION REGION (LIVE REGION)
-       ======================================================================== -->
-  <div id="notification-dock" class="notification-dock" role="region" aria-label="System Notifications" aria-live="polite"></div>
+    <!-- INTERNAL ACCESSIBLE NOTIFICATION REGION (LIVE REGION) -->
+    <div id="notification-dock" class="notification-dock" role="region" aria-label="System Notifications" aria-live="polite"></div>
 
-  <!-- ========================================================================
-       MAIN APPLICATION CONTENT AREA (DYNAMIC MODULE VIEWS)
-       ======================================================================== -->
-  <main id="main-content" class="main-wrapper" tabindex="-1"></main>
+    <!-- MAIN APPLICATION CONTENT AREA (DYNAMIC MODULE VIEWS) -->
+    <main id="main-content" class="main-wrapper" tabindex="-1"></main>
 
-  <!-- ========================================================================
-       GOVERNMENT PORTAL FOOTER
-       ======================================================================== -->
-  <footer class="portal-footer">
-    <div class="footer-inner">
-      <div>
-        <strong>Yono SBI — Internet Banking UI Demonstration Prototype</strong><br />
-        <span>Version 1.0 | Build 09.12.26.04.25.p | Unofficial educational &amp; accessibility demonstration interface. Not affiliated with State Bank of India.</span>
+    <!-- GOVERNMENT PORTAL FOOTER -->
+    <footer class="portal-footer">
+      <div class="footer-inner">
+        <div>
+          <strong>Yono SBI — Internet Banking Portal</strong><br />
+          <span>Version 1.0 | Build 09.12.26.04.40.PO | Personal &amp; Retail Banking Services</span>
+        </div>
+        <div class="footer-links">
+          <button type="button" data-route="help">Help &amp; FAQ</button>
+          <button type="button" data-route="statements">Account Statement</button>
+          <button type="button" id="footer-pwa-btn">Add to Home Screen Guide</button>
+          <button type="button" id="btn-reset-ledger-footer">Reset Account Ledger</button>
+        </div>
       </div>
-      <div class="footer-links">
-        <button type="button" data-route="help">Help &amp; FAQ</button>
-        <button type="button" data-route="statements">Account Statement</button>
-        <button type="button" id="footer-pwa-btn">Mobile Web App &amp; Home Screen Guide</button>
-      </div>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
   <!-- ========================================================================
        REUSABLE GOVERNMENT-STYLE MODAL DIALOG CONTAINER
@@ -1704,37 +1843,40 @@
       'use strict';
 
       /* ======================================================================
-         MODULE 1: APPLICATION CONSTANTS & DEFAULT SIMULATED STATE
+         MODULE 1: APPLICATION CONSTANTS & DEFAULT STATE
          ====================================================================== */
-      const STORAGE_KEY = 'yono_sbi_demo_state_v1_091226';
+      const STORAGE_KEY = 'yono_sbi_portal_state_v1_091226_0440';
 
       const DEFAULT_STATE = {
+        auth: {
+          pin: '',
+          isAuthenticated: false
+        },
         preferences: {
           hideBalance: false,
           rowsPerPage: 8,
           defaultAccountId: 'SAV-5045',
           smsAlerts: true,
-          emailStatements: true,
-          compactTables: false
+          emailStatements: true
         },
         customer: {
           name: 'Devesh Kulkarni',
           cif: '89412034812',
           panMasked: 'XXXXX4829K',
-          email: 'devesh.kulkarni.demo@example.in',
+          email: 'devesh.kulkarni@example.in',
           mobileMasked: '+91-98XXXXXX42',
           address: 'Flat 402, Shanti Niketan Co-op Housing Society, S.V. Road, Andheri West, Mumbai - 400058, Maharashtra',
           homeBranch: 'Andheri West Branch, Mumbai',
           branchCode: '00412',
           ifsc: 'SBIN0000412',
-          kycStatus: 'Verified (Simulated)',
-          lastLogin: '09-Dec-2026 16:10:04 IST'
+          kycStatus: 'Verified',
+          lastLogin: '09-Dec-2026 16:40:00 IST'
         },
         accounts: [
           {
             id: 'SAV-5045',
             maskedNumber: 'XXXXXXXX5045',
-            fullDemoNumber: '384920115045',
+            fullNumber: '384920115045',
             type: 'Regular Savings Bank Account',
             shortType: 'Savings A/C',
             branch: 'Andheri West (00412)',
@@ -1753,8 +1895,8 @@
           {
             id: 'CUR-8819',
             maskedNumber: 'XXXXXXXX8819',
-            fullDemoNumber: '391044828819',
-            type: 'Surabhi Current Account (Demo)',
+            fullNumber: '391044828819',
+            type: 'Surabhi Current Account',
             shortType: 'Current A/C',
             branch: 'Andheri West (00412)',
             ifsc: 'SBIN0000412',
@@ -1822,7 +1964,9 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
           const parsed = JSON.parse(raw);
-          return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+          const merged = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+          merged.auth = Object.assign({ pin: '', isAuthenticated: false }, parsed.auth || {});
+          return merged;
         } catch (err) {
           return JSON.parse(JSON.stringify(DEFAULT_STATE));
         }
@@ -1838,7 +1982,7 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
         } catch (err) {
-          // Ignore storage quota errors in restricted private modes
+          // Ignore storage errors
         }
       }
 
@@ -1869,8 +2013,295 @@
           .replace(/'/g, '&#39;');
       }
 
+      function getFormattedTimestamp() {
+        const now = new Date();
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const dd = String(now.getDate()).padStart(2, '0');
+        const mmm = months[now.getMonth()];
+        const yyyy = now.getFullYear();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const ss = String(now.getSeconds()).padStart(2, '0');
+        return `${dd}-${mmm}-${yyyy} ${hh}:${mm}:${ss} IST`;
+      }
+
       /* ======================================================================
-         MODULE 3: TOP HEADER SYNCHRONIZATION & BALANCE TOGGLE
+         MODULE 3: 6-DIGIT PIN LOGIN & FIRST-TIME SETUP CONTROLLER
+         ====================================================================== */
+      function bindSixBoxPinWidget(containerEl, hiddenInputId, onComplete = null) {
+        const inputs = Array.from(containerEl.querySelectorAll('.pin-digit-box'));
+        const hiddenEl = document.getElementById(hiddenInputId);
+
+        function syncHidden() {
+          const val = inputs.map(inp => inp.value.replace(/\D/g, '')).join('');
+          if (hiddenEl) hiddenEl.value = val;
+          return val;
+        }
+
+        inputs.forEach((inp, idx) => {
+          // Keep mobile numeric keypad open cleanly without blur/focus glitches
+          inp.addEventListener('input', (e) => {
+            const rawDigits = inp.value.replace(/\D/g, '');
+            if (rawDigits.length > 1) {
+              // Handle fast typing or paste across boxes seamlessly
+              const chars = rawDigits.split('');
+              for (let i = 0; i < chars.length && (idx + i) < inputs.length; i++) {
+                inputs[idx + i].value = chars[i];
+              }
+              const nextFocusIdx = Math.min(idx + chars.length, inputs.length - 1);
+              inputs[nextFocusIdx].focus();
+            } else {
+              inp.value = rawDigits;
+              if (rawDigits.length === 1 && idx < inputs.length - 1) {
+                inputs[idx + 1].focus();
+              }
+            }
+            const fullPin = syncHidden();
+            if (fullPin.length === 6 && typeof onComplete === 'function') {
+              onComplete(fullPin);
+            }
+          });
+
+          inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Backspace') {
+              if (inp.value === '' && idx > 0) {
+                e.preventDefault();
+                inputs[idx - 1].value = '';
+                inputs[idx - 1].focus();
+                syncHidden();
+              } else {
+                setTimeout(syncHidden, 0);
+              }
+            } else if (e.key === 'ArrowLeft' && idx > 0) {
+              e.preventDefault();
+              inputs[idx - 1].focus();
+            } else if (e.key === 'ArrowRight' && idx < inputs.length - 1) {
+              e.preventDefault();
+              inputs[idx + 1].focus();
+            }
+          });
+
+          inp.addEventListener('focus', () => {
+            // Select existing digit on focus without closing soft keyboard
+            if (inp.value) {
+              try { inp.setSelectionRange(0, 1); } catch (err) {}
+            }
+          });
+        });
+
+        return {
+          getValue: syncHidden,
+          clear: () => {
+            inputs.forEach(i => i.value = '');
+            syncHidden();
+            if (inputs[0]) inputs[0].focus();
+          },
+          focusFirst: () => {
+            if (inputs[0]) inputs[0].focus();
+          }
+        };
+      }
+
+      function renderSixPinBoxesHTML(prefixId) {
+        let html = `<div class="pin-grid-6" id="${prefixId}-grid">`;
+        for (let i = 1; i <= 6; i++) {
+          html += `<input type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" class="pin-digit-box" aria-label="PIN Digit ${i} of 6" />`;
+        }
+        html += `</div><input type="hidden" id="${prefixId}-val" value="" />`;
+        return html;
+      }
+
+      function renderAuthView() {
+        const authView = document.getElementById('auth-view');
+        const portalShell = document.getElementById('portal-shell');
+        const headingEl = document.getElementById('auth-box-heading');
+        const bodyEl = document.getElementById('auth-box-content');
+
+        authView.style.display = 'flex';
+        portalShell.style.display = 'none';
+
+        const hasExistingPin = Boolean(appState.auth && appState.auth.pin && appState.auth.pin.length === 6);
+
+        if (!hasExistingPin) {
+          // FIRST-TIME LOAD: CREATE CUSTOMER NAME & 6-DIGIT PIN
+          headingEl.textContent = 'First-Time Internet Banking Activation';
+          bodyEl.innerHTML = `
+            <div class="welcome-banner-box">
+              Welcome to YONO SBI Internet Banking
+            </div>
+            <p style="margin-top:0; font-size:12.5px; color:#4a5568;">
+              Set your Customer Name and create a 6-digit numeric MPIN to access your account portal.
+            </p>
+            <form id="setup-pin-form" novalidate>
+              <div class="form-group" style="margin-bottom:12px;">
+                <label class="form-label" for="setup-cust-name">Customer Full Name <span class="req-star">*</span></label>
+                <input type="text" id="setup-cust-name" class="form-control" value="${escapeHTML(appState.customer.name)}" placeholder="Enter Customer Name" maxlength="50" required />
+                <div class="field-error" id="err-setup-name"></div>
+              </div>
+
+              <div class="form-group" style="margin-bottom:12px;">
+                <label class="form-label">Create 6-Digit Numeric MPIN <span class="req-star">*</span></label>
+                ${renderSixPinBoxesHTML('setup-pin')}
+                <span class="form-hint">Enter 1 digit per box (0–9). Focus shifts automatically to the next box.</span>
+                <div class="field-error" id="err-setup-pin"></div>
+              </div>
+
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary" id="btn-setup-submit" style="width:100%;">Create MPIN &amp; Login</button>
+              </div>
+            </form>
+          `;
+
+          const pinWidget = bindSixBoxPinWidget(bodyEl.querySelector('#setup-pin-grid'), 'setup-pin-val');
+          const form = bodyEl.querySelector('#setup-pin-form');
+
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const errName = bodyEl.querySelector('#err-setup-name');
+            const errPin = bodyEl.querySelector('#err-setup-pin');
+            errName.textContent = '';
+            errPin.textContent = '';
+
+            const custName = bodyEl.querySelector('#setup-cust-name').value.trim();
+            const enteredPin = pinWidget.getValue();
+
+            let valid = true;
+            if (!custName) {
+              errName.textContent = 'Please enter the customer name.';
+              valid = false;
+            }
+            if (!/^\d{6}$/.test(enteredPin)) {
+              errPin.textContent = 'Please enter all 6 numeric digits for your MPIN.';
+              valid = false;
+            }
+            if (!valid) return;
+
+            const btn = bodyEl.querySelector('#btn-setup-submit');
+            executeWithButtonLoader(btn, () => {
+              appState.customer.name = custName;
+              appState.cards[0].holderName = custName.toUpperCase();
+              appState.auth.pin = enteredPin;
+              appState.auth.isAuthenticated = true;
+              appState.customer.lastLogin = getFormattedTimestamp();
+              saveState();
+              enterAuthenticatedPortal();
+              showNotification('success', 'MPIN Created & Logged In', `Welcome ${custName}. Your 6-digit MPIN has been saved for future logins.`);
+            }, 250);
+          });
+        } else {
+          // SUBSEQUENT LOADS: SHOW "WELCOME {CUSTOMERNAME}" AND ASK FOR 6-DIGIT PIN
+          headingEl.textContent = 'Login using MPIN';
+          bodyEl.innerHTML = `
+            <div class="welcome-banner-box">
+              WELCOME ${escapeHTML(appState.customer.name.toUpperCase())}
+            </div>
+            <form id="login-pin-form" novalidate>
+              <div class="form-group" style="margin-bottom:12px;">
+                <label class="form-label">Enter 6-Digit MPIN <span class="req-star">*</span></label>
+                ${renderSixPinBoxesHTML('login-pin')}
+                <span class="form-hint">Enter the 6-digit MPIN created during your previous login.</span>
+                <div class="field-error" id="err-login-pin"></div>
+              </div>
+
+              <div class="btn-row" style="flex-direction:column; align-items:stretch;">
+                <button type="submit" class="btn btn-primary" id="btn-login-submit">Login to YONO SBI</button>
+                <button type="button" class="btn btn-sm" id="btn-forgot-reset-pin" style="margin-top:4px;">Reset MPIN / Change Customer Profile</button>
+              </div>
+            </form>
+          `;
+
+          const submitLogin = () => {
+            const errPin = bodyEl.querySelector('#err-login-pin');
+            errPin.textContent = '';
+            const enteredPin = pinWidget.getValue();
+
+            if (!/^\d{6}$/.test(enteredPin)) {
+              errPin.textContent = 'Please enter all 6 numeric digits of your MPIN.';
+              return;
+            }
+            if (enteredPin !== appState.auth.pin) {
+              errPin.textContent = 'Incorrect 6-digit MPIN. Please re-enter and try again.';
+              pinWidget.clear();
+              return;
+            }
+
+            const btn = bodyEl.querySelector('#btn-login-submit');
+            executeWithButtonLoader(btn, () => {
+              appState.auth.isAuthenticated = true;
+              appState.customer.lastLogin = getFormattedTimestamp();
+              saveState();
+              enterAuthenticatedPortal();
+            }, 240);
+          };
+
+          const pinWidget = bindSixBoxPinWidget(bodyEl.querySelector('#login-pin-grid'), 'login-pin-val', () => {
+            submitLogin();
+          });
+
+          bodyEl.querySelector('#login-pin-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            submitLogin();
+          });
+
+          bodyEl.querySelector('#btn-forgot-reset-pin').addEventListener('click', () => {
+            openModal({
+              title: 'Reset 6-Digit MPIN',
+              bodyHTML: `<p style="margin-top:0;">Proceeding will clear the saved 6-digit MPIN so you can set a new MPIN and update the customer name.</p>`,
+              buttons: [
+                { label: 'Cancel', onClick: () => closeModal() },
+                {
+                  label: 'Proceed to Reset MPIN',
+                  primary: true,
+                  onClick: () => {
+                    appState.auth.pin = '';
+                    appState.auth.isAuthenticated = false;
+                    saveState();
+                    closeModal();
+                    renderAuthView();
+                  }
+                }
+              ]
+            });
+          });
+        }
+      }
+
+      function enterAuthenticatedPortal() {
+        document.getElementById('auth-view').style.display = 'none';
+        document.getElementById('portal-shell').style.display = 'block';
+        const lastLoginEl = document.getElementById('util-last-login');
+        if (lastLoginEl) lastLoginEl.textContent = appState.customer.lastLogin;
+        updateHeaderSummary();
+        navigateTo('dashboard');
+      }
+
+      function logoutPortal() {
+        appState.auth.isAuthenticated = false;
+        saveState();
+        renderAuthView();
+        showAuthNotification('info', 'Logged Out Safely', 'You have been logged out of YONO SBI Internet Banking.');
+      }
+
+      function showAuthNotification(type, title, message) {
+        const dock = document.getElementById('auth-notification-dock');
+        if (!dock) return;
+        dock.innerHTML = `
+          <div class="internal-alert type-${type}" role="status">
+            <div class="alert-main">
+              <svg width="17" height="17" style="margin-top:1px; flex-shrink:0;" aria-hidden="true"><use href="#ico-info"></use></svg>
+              <div>
+                <div class="alert-title">${escapeHTML(title)}</div>
+                <div class="alert-desc">${escapeHTML(message)}</div>
+              </div>
+            </div>
+            <button type="button" class="alert-close" aria-label="Dismiss notification">Dismiss</button>
+          </div>
+        `;
+        dock.querySelector('.alert-close').addEventListener('click', () => { dock.innerHTML = ''; });
+      }
+
+      /* ======================================================================
+         MODULE 4: TOP HEADER SYNCHRONIZATION & EDIT CUSTOMER NAME MODAL
          ====================================================================== */
       function updateHeaderSummary() {
         const primary = getPrimaryAccount();
@@ -1893,14 +2324,56 @@
         }
       }
 
+      function openEditCustomerNameModal() {
+        openModal({
+          title: 'Update Customer Name',
+          bodyHTML: `
+            <div class="form-group">
+              <label class="form-label" for="edit-cust-name-input">Customer Full Name <span class="req-star">*</span></label>
+              <input type="text" id="edit-cust-name-input" class="form-control" value="${escapeHTML(appState.customer.name)}" maxlength="50" />
+              <span class="form-hint">This name will appear across your account header, profile, card details, and login screen.</span>
+              <div class="field-error" id="err-edit-cust-name"></div>
+            </div>
+          `,
+          buttons: [
+            { label: 'Cancel', onClick: () => closeModal() },
+            {
+              label: 'Save Customer Name',
+              primary: true,
+              onClick: (btn) => {
+                const inp = document.getElementById('edit-cust-name-input');
+                const err = document.getElementById('err-edit-cust-name');
+                const newName = inp.value.trim();
+                if (!newName) {
+                  err.textContent = 'Customer name cannot be empty.';
+                  return;
+                }
+                executeWithButtonLoader(btn, () => {
+                  appState.customer.name = newName;
+                  appState.cards[0].holderName = newName.toUpperCase();
+                  saveState();
+                  updateHeaderSummary();
+                  closeModal();
+                  showNotification('success', 'Customer Name Updated', `Customer name updated to "${newName}".`);
+                  renderCurrentRoute();
+                }, 220);
+              }
+            }
+          ]
+        });
+        setTimeout(() => {
+          const inp = document.getElementById('edit-cust-name-input');
+          if (inp) { inp.focus(); inp.select(); }
+        }, 20);
+      }
+
       /* ======================================================================
-         MODULE 4: INTERNAL ACCESSIBLE NOTIFICATION SYSTEM (NO WINDOW.ALERT)
+         MODULE 5: INTERNAL ACCESSIBLE NOTIFICATION SYSTEM (NO WINDOW.ALERT)
          ====================================================================== */
       function showNotification(type, title, message, options = {}) {
         const dock = document.getElementById('notification-dock');
         if (!dock) return;
 
-        // Keep max 3 notifications visible so layout remains clean
         while (dock.children.length >= 3) {
           dock.removeChild(dock.firstChild);
         }
@@ -1938,7 +2411,6 @@
 
         dock.appendChild(alertEl);
 
-        // Important errors persist until explicitly acknowledged; info/success auto-dismiss if requested
         const autoCloseMs = options.autoCloseMs !== undefined
           ? options.autoCloseMs
           : (type === 'error' ? 0 : 7500);
@@ -1949,9 +2421,9 @@
       }
 
       /* ======================================================================
-         MODULE 5: BUTTON LOADING INTERACTION HELPER (MIN 250MS, ANTI-DOUBLE CLICK)
+         MODULE 6: BUTTON LOADING INTERACTION HELPER (MIN 220MS, ANTI-DOUBLE CLICK)
          ====================================================================== */
-      function executeWithButtonLoader(buttonEl, callback, delayMs = 280) {
+      function executeWithButtonLoader(buttonEl, callback, delayMs = 260) {
         if (!buttonEl || buttonEl.dataset.loading === 'true') return;
         buttonEl.dataset.loading = 'true';
         buttonEl.disabled = true;
@@ -1967,7 +2439,7 @@
       }
 
       /* ======================================================================
-         MODULE 6: GOVERNMENT-STYLE MODAL DIALOG MANAGER (FOCUS TRAP + ESCAPE)
+         MODULE 7: GOVERNMENT-STYLE MODAL DIALOG MANAGER (FOCUS TRAP + ESCAPE)
          ====================================================================== */
       function openModal({ title, bodyHTML, buttons = [] }) {
         const backdrop = document.getElementById('portal-modal-backdrop');
@@ -2009,7 +2481,6 @@
         }
       }
 
-      // Focus trap & Escape handler for Modal
       document.addEventListener('keydown', (e) => {
         const backdrop = document.getElementById('portal-modal-backdrop');
         if (backdrop && backdrop.classList.contains('open')) {
@@ -2041,9 +2512,7 @@
       });
 
       /* ======================================================================
-         MODULE 7: ACCESSIBLE SEARCHABLE & SORTABLE GOVERNMENT DROPDOWN SYSTEM
-         Supports: Search, Sort (A-Z / Z-A), ArrowUp, ArrowDown, Home, End,
-         Enter, Escape, Tab (moves out without accidental selection), Clear.
+         MODULE 8: ACCESSIBLE SEARCHABLE & SORTABLE GOVERNMENT DROPDOWN SYSTEM
          ====================================================================== */
       function closeAllDropdowns(exceptInstance = null) {
         dropdownRegistry.forEach(inst => {
@@ -2225,7 +2694,6 @@
             e.stopPropagation();
             close(true);
           } else if (e.key === 'Tab' && isOpen) {
-            // Close without altering selection and allow natural browser Tab order
             close(false);
           }
         }
@@ -2306,16 +2774,16 @@
       });
 
       /* ======================================================================
-         MODULE 8: LEDGER & TRANSACTION ENGINE (UPDATES BALANCE + STATEMENT)
+         MODULE 9: LEDGER & TRANSACTION ENGINE (UPDATES BALANCE + STATEMENT)
          ====================================================================== */
-      function recordSimulatedTransaction({ accountId, type, amount, narration, category = 'Transfer' }) {
+      function recordTransaction({ accountId, type, amount, narration, category = 'Transfer' }) {
         const acct = appState.accounts.find(a => a.id === accountId) || getPrimaryAccount();
         const numericAmt = Math.round(Number(amount) * 100) / 100;
         if (isNaN(numericAmt) || numericAmt <= 0) {
           return { ok: false, error: 'Transaction amount must be greater than INR 0.00.' };
         }
         if (type === 'Debit' && numericAmt > acct.availableBalance) {
-          return { ok: false, error: `Insufficient simulated balance in ${acct.maskedNumber}. Available: ${formatINR(acct.availableBalance)}.` };
+          return { ok: false, error: `Insufficient balance in ${acct.maskedNumber}. Available: ${formatINR(acct.availableBalance)}.` };
         }
 
         const newBalance = type === 'Credit'
@@ -2348,10 +2816,10 @@
       }
 
       /* ======================================================================
-         MODULE 9: VIEW RENDERERS FOR ALL 10 BANKING PORTAL MODULES
+         MODULE 10: VIEW RENDERERS FOR ALL 10 BANKING PORTAL MODULES
          ====================================================================== */
 
-      /* --- 9A. DASHBOARD MODULE --- */
+      /* --- 10A. DASHBOARD MODULE --- */
       function renderDashboard(container) {
         const primary = getPrimaryAccount();
         const recentTxns = appState.transactions.filter(t => t.accountId === primary.id).slice(0, 6);
@@ -2365,7 +2833,7 @@
                   <svg width="15" height="15" aria-hidden="true"><use href="#ico-profile"></use></svg>
                   Customer Information
                 </h2>
-                <span style="font-size:11px;">CIF Verified</span>
+                <button type="button" class="btn btn-sm" id="dash-edit-name-btn">Edit Customer Name</button>
               </div>
               <div class="panel-body">
                 <table class="kv-table">
@@ -2375,7 +2843,7 @@
                     <tr><th>Primary Account Number</th><td><strong>${escapeHTML(primary.maskedNumber)}</strong> (${escapeHTML(primary.shortType)})</td></tr>
                     <tr><th>Home Branch &amp; IFSC</th><td>${escapeHTML(appState.customer.homeBranch)} | <strong>${escapeHTML(appState.customer.ifsc)}</strong></td></tr>
                     <tr><th>Account Status</th><td><span class="status-pill status-active">${escapeHTML(primary.status)}</span></td></tr>
-                    <tr><th>Last Simulated Login</th><td>${escapeHTML(appState.customer.lastLogin)}</td></tr>
+                    <tr><th>Last Login</th><td>${escapeHTML(appState.customer.lastLogin)}</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -2388,7 +2856,7 @@
                   <svg width="15" height="15" aria-hidden="true"><use href="#ico-accounts"></use></svg>
                   Account Summary
                 </h2>
-                <button type="button" class="btn btn-sm" id="dash-add-entry-btn">+ Add Ledger Entry (Demo)</button>
+                <button type="button" class="btn btn-sm" id="dash-add-entry-btn">+ Add Transaction</button>
               </div>
               <div class="panel-body">
                 <table class="kv-table">
@@ -2475,16 +2943,16 @@
               </div>
               <ul class="notice-list">
                 <li>
-                  <span class="notice-tag">PORTAL</span>
-                  <span><strong>Ledger Simulation Enabled:</strong> All simulated fund transfers, bill payments, and custom ledger entries immediately update your A/C Balance and Account Statement in local browser storage.</span>
+                  <span class="notice-tag">TIMINGS</span>
+                  <span><strong>NEFT / RTGS / IMPS Services:</strong> Inter-bank electronic fund transfer settlement cycles operate 24x7x365 as per RBI guidelines.</span>
                 </li>
                 <li>
-                  <span class="notice-tag">TIMINGS</span>
-                  <span><strong>NEFT / RTGS / IMPS Information:</strong> Standard inter-bank settlement cycles operate 24x7x365 as per RBI guidelines. All transfers on this interface are local UI simulations.</span>
+                  <span class="notice-tag">STATEMENT</span>
+                  <span><strong>Real-Time Ledger Updates:</strong> All fund transfers, utility payments, and ledger entries immediately reflect in your A/C Balance and Account Statement.</span>
                 </li>
                 <li>
                   <span class="notice-tag">ACCESSIBILITY</span>
-                  <span><strong>Full Keyboard Navigation:</strong> Navigate all menus, searchable dropdowns, forms, and dialogs using Tab, Shift+Tab, Arrow keys, Enter, and Escape.</span>
+                  <span><strong>Keyboard Operability:</strong> All portal menus, searchable dropdowns, forms, and dialog windows support full keyboard navigation.</span>
                 </li>
               </ul>
             </section>
@@ -2493,21 +2961,21 @@
               <div class="panel-header">
                 <h2 class="panel-title" id="dash-notices-heading">
                   <svg width="15" height="15" aria-hidden="true"><use href="#ico-warn"></use></svg>
-                  Important Security &amp; Prototype Notices
+                  Important Security Advisories
                 </h2>
               </div>
               <ul class="notice-list">
                 <li>
-                  <span class="notice-tag important">NOTICE</span>
-                  <span><strong>Demonstration Boundary:</strong> This is an unofficial UI demonstration prototype. Never input real Internet Banking passwords, MPINs, OTPs, CVV numbers, or UPI PINs.</span>
+                  <span class="notice-tag important">ADVISORY</span>
+                  <span><strong>Confidentiality Notice:</strong> State Bank of India never asks for confidential MPINs, passwords, card PINs, or OTPs over phone calls, SMS, or email links.</span>
                 </li>
                 <li>
-                  <span class="notice-tag important">ADVISORY</span>
-                  <span><strong>Phishing Awareness:</strong> State Bank of India never asks for confidential credentials, card PINs, or OTPs over phone calls, SMS, or email links.</span>
+                  <span class="notice-tag important">SESSION</span>
+                  <span><strong>Session Security:</strong> Always click the Logout button in the top header bar after completing your banking transactions.</span>
                 </li>
                 <li>
                   <span class="notice-tag">KYC</span>
-                  <span><strong>Periodic KYC Compliance:</strong> Fictional profile KYC status is marked current. Review profile preferences under the Profile navigation tab.</span>
+                  <span><strong>Periodic KYC Compliance:</strong> Customer KYC status is current. Review communication preferences under the Profile section.</span>
                 </li>
               </ul>
             </section>
@@ -2516,15 +2984,16 @@
 
         container.querySelector('[data-nav-jump="statements"]').addEventListener('click', () => navigateTo('statements'));
         container.querySelector('#dash-add-entry-btn').addEventListener('click', openCustomLedgerEntryModal);
+        container.querySelector('#dash-edit-name-btn').addEventListener('click', openEditCustomerNameModal);
       }
 
       /* Custom Modal allowing user to add any Credit/Debit transaction that reflects in Balance & Statement */
       function openCustomLedgerEntryModal() {
         openModal({
-          title: 'Add Simulated Ledger Transaction (Demo)',
+          title: 'Add Ledger Transaction',
           bodyHTML: `
             <p style="margin-top:0; font-size:12.5px; color:#4a5568;">
-              Record a simulated Credit or Debit transaction. This entry will appear in your Statement and update the A/C Balance shown at the top of the portal.
+              Record a Credit or Debit transaction. This entry immediately appears in your Statement and updates the A/C Balance shown at the top of the portal.
             </p>
             <div class="form-grid">
               <div class="form-group">
@@ -2545,7 +3014,7 @@
               </div>
               <div class="form-group">
                 <label class="form-label" for="mod-txn-narration">Narration / Description <span class="req-star">*</span></label>
-                <input type="text" id="mod-txn-narration" class="form-control" placeholder="e.g. NEFT CR-FREELANCE PAYMENT" maxlength="60" />
+                <input type="text" id="mod-txn-narration" class="form-control" placeholder="e.g. NEFT CR-CONSULTANCY PAYMENT" maxlength="60" />
                 <div class="field-error" id="err-mod-txn-narration"></div>
               </div>
             </div>
@@ -2553,7 +3022,7 @@
           buttons: [
             { label: 'Cancel', onClick: () => closeModal() },
             {
-              label: 'Post Simulated Entry',
+              label: 'Post Transaction',
               primary: true,
               onClick: (btn) => {
                 const amtInput = document.getElementById('mod-txn-amt');
@@ -2579,21 +3048,21 @@
                 if (!valid) return;
 
                 executeWithButtonLoader(btn, () => {
-                  const res = recordSimulatedTransaction({
+                  const res = recordTransaction({
                     accountId: acctId,
                     type: typeVal,
                     amount: amtVal,
                     narration: narInput.value.trim(),
-                    category: 'Custom Entry'
+                    category: 'Ledger Entry'
                   });
                   if (!res.ok) {
-                    showNotification('error', 'Simulated Entry Rejected', res.error);
+                    showNotification('error', 'Transaction Rejected', res.error);
                     return;
                   }
                   closeModal();
                   showNotification(
                     'success',
-                    'Simulated Ledger Entry Posted',
+                    'Transaction Posted',
                     `${typeVal} of ${formatINR(res.transaction.amount)} recorded under Ref ${res.transaction.refNo}. Updated Balance: ${formatINR(res.account.availableBalance)}.`
                   );
                   renderCurrentRoute();
@@ -2617,7 +3086,7 @@
         });
       }
 
-      /* --- 9B. ACCOUNTS MODULE --- */
+      /* --- 10B. ACCOUNTS MODULE --- */
       function renderAccounts(container) {
         container.innerHTML = `
           <section class="portal-panel" aria-labelledby="acct-overview-heading">
@@ -2626,7 +3095,7 @@
                 <svg width="15" height="15" aria-hidden="true"><use href="#ico-accounts"></use></svg>
                 Transaction Accounts Overview
               </h2>
-              <button type="button" class="btn btn-sm" id="acct-add-txn-btn">+ Simulate Account Entry</button>
+              <button type="button" class="btn btn-sm" id="acct-add-txn-btn">+ Add Transaction</button>
             </div>
             <div class="panel-body">
               <div class="table-responsive">
@@ -2697,6 +3166,7 @@
               bodyHTML: `
                 <table class="kv-table">
                   <tbody>
+                    <tr><th>Account Holder</th><td>${escapeHTML(appState.customer.name)}</td></tr>
                     <tr><th>Account Type</th><td>${escapeHTML(acct.type)}</td></tr>
                     <tr><th>Account Number (Masked)</th><td>${escapeHTML(acct.maskedNumber)}</td></tr>
                     <tr><th>Customer CIF</th><td>${escapeHTML(appState.customer.cif)}</td></tr>
@@ -2717,13 +3187,13 @@
         });
       }
 
-      /* --- 9C. FUND TRANSFER MODULE --- */
+      /* --- 10C. FUND TRANSFER MODULE --- */
       function renderFundTransfer(container) {
         const activeTab = currentSubTab === 'beneficiaries' ? 'beneficiaries' : 'initiate';
 
         container.innerHTML = `
           <div class="sub-tabs" role="tablist" aria-label="Fund Transfer Sections">
-            <button type="button" class="sub-tab-btn" role="tab" aria-selected="${activeTab === 'initiate'}" data-ft-tab="initiate">Simulated Fund Transfer</button>
+            <button type="button" class="sub-tab-btn" role="tab" aria-selected="${activeTab === 'initiate'}" data-ft-tab="initiate">Initiate Fund Transfer</button>
             <button type="button" class="sub-tab-btn" role="tab" aria-selected="${activeTab === 'beneficiaries'}" data-ft-tab="beneficiaries">Beneficiary Directory (${appState.beneficiaries.length})</button>
           </div>
           <div id="ft-tab-content"></div>
@@ -2750,9 +3220,9 @@
             <div class="panel-header navy">
               <h2 class="panel-title" id="ft-form-heading">
                 <svg width="15" height="15" aria-hidden="true"><use href="#ico-transfer"></use></svg>
-                Fund Transfer Simulation (No Real Money Movement)
+                Electronic Fund Transfer
               </h2>
-              <span style="font-size:11px;">Local Prototype Ledger</span>
+              <span style="font-size:11px;">NEFT / IMPS / Own Account</span>
             </div>
             <div class="panel-body">
               <form id="fund-transfer-form" novalidate>
@@ -2760,9 +3230,9 @@
                   <div class="form-group full-width">
                     <label class="form-label">Transfer Category <span class="req-star">*</span></label>
                     <div class="radio-group">
-                      <label class="choice-label"><input type="radio" name="ft_mode" value="own" checked /> Own Account Transfer (Between Demo A/Cs)</label>
-                      <label class="choice-label"><input type="radio" name="ft_mode" value="within" /> Within SBI Beneficiary (Simulated)</label>
-                      <label class="choice-label"><input type="radio" name="ft_mode" value="other" /> Other Bank NEFT/IMPS (Simulated)</label>
+                      <label class="choice-label"><input type="radio" name="ft_mode" value="own" checked /> Own Account Transfer</label>
+                      <label class="choice-label"><input type="radio" name="ft_mode" value="within" /> Within SBI Beneficiary</label>
+                      <label class="choice-label"><input type="radio" name="ft_mode" value="other" /> Other Bank NEFT / IMPS</label>
                     </div>
                   </div>
 
@@ -2781,28 +3251,28 @@
                   <div class="form-group">
                     <label class="form-label" for="ft-amount">Transfer Amount (INR) <span class="req-star">*</span></label>
                     <input type="number" id="ft-amount" class="form-control" min="1" max="500000" step="0.01" placeholder="Enter amount (e.g. 1500.00)" required />
-                    <span class="form-hint">Minimum INR 1.00 | Maximum INR 5,00,000.00 per simulated transfer</span>
+                    <span class="form-hint">Minimum INR 1.00 | Maximum INR 5,00,000.00 per transaction</span>
                     <div class="field-error" id="err-ft-amount"></div>
                   </div>
 
                   <div class="form-group">
                     <label class="form-label" for="ft-purpose">Payment Purpose / Remarks <span class="req-star">*</span></label>
                     <input type="text" id="ft-purpose" class="form-control" maxlength="50" placeholder="e.g. Family Maintenance / Rent / Invoice" required />
-                    <span class="form-hint">Appears in your simulated statement narration</span>
+                    <span class="form-hint">Appears in your statement narration</span>
                     <div class="field-error" id="err-ft-purpose"></div>
                   </div>
 
                   <div class="form-group full-width">
                     <label class="choice-label">
                       <input type="checkbox" id="ft-terms" required />
-                      <span>I acknowledge this is an unofficial UI demonstration and no real NEFT, IMPS, or UPI transfer is initiated.</span>
+                      <span>I have verified the beneficiary account details, IFSC code, and transfer amount.</span>
                     </label>
                     <div class="field-error" id="err-ft-terms"></div>
                   </div>
                 </div>
 
                 <div class="btn-row">
-                  <button type="submit" class="btn btn-primary" id="btn-ft-review">Review Simulated Transfer</button>
+                  <button type="submit" class="btn btn-primary" id="btn-ft-review">Review Transfer</button>
                   <button type="reset" class="btn" id="btn-ft-reset">Clear Form</button>
                 </div>
               </form>
@@ -2918,12 +3388,12 @@
             isValid = false;
           }
           if (!termsOk) {
-            errTerms.textContent = 'Please confirm the demonstration acknowledgment checkbox.';
+            errTerms.textContent = 'Please confirm the verification checkbox.';
             isValid = false;
           }
 
           if (!isValid) {
-            showNotification('validation', 'Form Validation Required', 'Please correct the highlighted fields before reviewing the simulated transfer.');
+            showNotification('validation', 'Form Validation Required', 'Please correct the highlighted fields before reviewing the transfer.');
             return;
           }
 
@@ -2941,19 +3411,19 @@
             }
 
             openModal({
-              title: 'Review Simulated Fund Transfer',
+              title: 'Review Fund Transfer Particulars',
               bodyHTML: `
                 <div class="internal-alert type-info" style="margin-bottom:10px;">
                   <div class="alert-main">
                     <div>
-                      <div class="alert-title">Simulated Transaction Preview</div>
-                      <div class="alert-desc">Verify the particulars below. Confirming will update your local demonstration ledger and statement.</div>
+                      <div class="alert-title">Confirm Transaction Details</div>
+                      <div class="alert-desc">Verify all particulars below before confirming the transfer.</div>
                     </div>
                   </div>
                 </div>
                 <table class="kv-table">
                   <tbody>
-                    <tr><th>Transfer Type</th><td>${mode === 'own' ? 'Own Account Transfer' : (mode === 'within' ? 'Within SBI Transfer' : 'Inter-Bank NEFT/IMPS Simulation')}</td></tr>
+                    <tr><th>Transfer Type</th><td>${mode === 'own' ? 'Own Account Transfer' : (mode === 'within' ? 'Within SBI Transfer' : 'Inter-Bank NEFT / IMPS Transfer')}</td></tr>
                     <tr><th>Debit Account</th><td><strong>${escapeHTML(srcAcct.maskedNumber)}</strong> (${escapeHTML(srcAcct.shortType)})</td></tr>
                     <tr><th>Credit To</th><td><strong>${escapeHTML(destLabel)}</strong></td></tr>
                     <tr><th>Destination IFSC</th><td>${escapeHTML(destIfsc)}</td></tr>
@@ -2965,11 +3435,11 @@
               buttons: [
                 { label: 'Modify Details', onClick: () => closeModal() },
                 {
-                  label: 'Confirm Simulated Transfer',
+                  label: 'Confirm & Submit',
                   primary: true,
                   onClick: (confirmBtn) => {
                     executeWithButtonLoader(confirmBtn, () => {
-                      const debitRes = recordSimulatedTransaction({
+                      const debitRes = recordTransaction({
                         accountId: srcAcct.id,
                         type: 'Debit',
                         amount: amtVal,
@@ -2984,7 +3454,7 @@
                       }
 
                       if (mode === 'own') {
-                        recordSimulatedTransaction({
+                        recordTransaction({
                           accountId: toId,
                           type: 'Credit',
                           amount: amtVal,
@@ -2993,8 +3463,8 @@
                         });
                       }
 
-                      showSimulatedReceiptModal(debitRes.transaction, srcAcct, destLabel, destIfsc);
-                      showNotification('success', 'Simulated Transfer Completed', `Reference ${debitRes.transaction.refNo} recorded. Updated A/C Balance: ${formatINR(srcAcct.availableBalance)}.`);
+                      showReceiptModal(debitRes.transaction, srcAcct, destLabel, destIfsc);
+                      showNotification('success', 'Fund Transfer Completed', `Reference ${debitRes.transaction.refNo} recorded. Updated A/C Balance: ${formatINR(srcAcct.availableBalance)}.`);
                       renderCurrentRoute();
                     });
                   }
@@ -3005,18 +3475,18 @@
         });
       }
 
-      function showSimulatedReceiptModal(txn, srcAcct, destLabel, destIfsc) {
+      function showReceiptModal(txn, srcAcct, destLabel, destIfsc) {
         openModal({
-          title: 'Simulated Transaction Acknowledgement (DEMO ONLY)',
+          title: 'Transaction Receipt & Acknowledgement',
           bodyHTML: `
             <div style="border:1px solid #96cfa8; background:#eaf6ee; padding:8px 10px; margin-bottom:10px; color:#124a24; font-size:12.5px;">
-              <strong>SIMULATED ACKNOWLEDGEMENT:</strong> This receipt is generated locally for UI demonstration purposes and is not proof of a real banking payment.
+              <strong>TRANSACTION SUCCESSFUL:</strong> Your fund transfer has been processed and posted to your account statement.
             </div>
             <table class="kv-table">
               <tbody>
                 <tr><th>Reference Number</th><td><strong>${escapeHTML(txn.refNo)}</strong></td></tr>
                 <tr><th>Transaction ID</th><td>${escapeHTML(txn.id)}</td></tr>
-                <tr><th>Date &amp; Status</th><td>${formatDateDisplay(txn.date)} | <span class="status-pill status-active">Simulated Success</span></td></tr>
+                <tr><th>Date &amp; Status</th><td>${formatDateDisplay(txn.date)} | <span class="status-pill status-active">Completed</span></td></tr>
                 <tr><th>From Account</th><td>${escapeHTML(srcAcct.maskedNumber)}</td></tr>
                 <tr><th>Beneficiary / To</th><td>${escapeHTML(destLabel)} (${escapeHTML(destIfsc)})</td></tr>
                 <tr><th>Amount Debited</th><td><strong>${formatINR(txn.amount)}</strong></td></tr>
@@ -3047,8 +3517,8 @@
           host.innerHTML = `
             <section class="portal-panel" aria-labelledby="ben-dir-heading">
               <div class="panel-header navy">
-                <h2 class="panel-title" id="ben-dir-heading">Registered Demonstration Beneficiaries</h2>
-                <button type="button" class="btn btn-sm" id="btn-add-demo-ben">+ Add Fictional Beneficiary</button>
+                <h2 class="panel-title" id="ben-dir-heading">Registered Beneficiaries</h2>
+                <button type="button" class="btn btn-sm" id="btn-add-ben">+ Add Beneficiary</button>
               </div>
               <div class="panel-body">
                 <div class="table-controls">
@@ -3067,7 +3537,7 @@
                         <th>Bank Name</th>
                         <th>Account No. (Masked)</th>
                         <th>IFSC Code</th>
-                        <th class="num-col">Simulated Limit</th>
+                        <th class="num-col">Transfer Limit</th>
                         <th>Status</th>
                       </tr>
                     </thead>
@@ -3108,9 +3578,9 @@
             paintTable();
           });
 
-          host.querySelector('#btn-add-demo-ben').addEventListener('click', () => {
+          host.querySelector('#btn-add-ben').addEventListener('click', () => {
             openModal({
-              title: 'Add Fictional Demonstration Beneficiary',
+              title: 'Add New Beneficiary',
               bodyHTML: `
                 <div class="form-grid">
                   <div class="form-group">
@@ -3122,7 +3592,7 @@
                     <input type="text" id="new-ben-bank" class="form-control" placeholder="e.g. Punjab National Bank" />
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="new-ben-ac">Last 4 Digits (Demo) <span class="req-star">*</span></label>
+                    <label class="form-label" for="new-ben-ac">Account Last 4 Digits <span class="req-star">*</span></label>
                     <input type="text" id="new-ben-ac" class="form-control" maxlength="4" placeholder="e.g. 4810" />
                   </div>
                   <div class="form-group">
@@ -3134,7 +3604,7 @@
               buttons: [
                 { label: 'Cancel', onClick: () => closeModal() },
                 {
-                  label: 'Save Fictional Beneficiary',
+                  label: 'Save Beneficiary',
                   primary: true,
                   onClick: (btn) => {
                     const bName = document.getElementById('new-ben-name').value.trim();
@@ -3157,7 +3627,7 @@
                       });
                       saveState();
                       closeModal();
-                      showNotification('success', 'Beneficiary Added', `${bName} added to your local demonstration beneficiary list.`);
+                      showNotification('success', 'Beneficiary Added', `${bName} added to your beneficiary list.`);
                       paintTable();
                     });
                   }
@@ -3170,7 +3640,7 @@
         paintTable();
       }
 
-      /* --- 9D. PAYMENTS MODULE (UTILITY BILLS & RECHARGES) --- */
+      /* --- 10D. PAYMENTS MODULE (UTILITY BILLS & RECHARGES) --- */
       function renderPayments(container) {
         const billHistory = appState.transactions.filter(t => t.narration.includes('BILLPAY') || t.category === 'Bill Payment');
 
@@ -3180,7 +3650,7 @@
               <div class="panel-header navy">
                 <h2 class="panel-title" id="bill-pay-heading">
                   <svg width="15" height="15" aria-hidden="true"><use href="#ico-payments"></use></svg>
-                  Utility Bill Payment &amp; Recharge Simulation
+                  Utility Bill Payment &amp; Recharge
                 </h2>
               </div>
               <div class="panel-body">
@@ -3198,7 +3668,7 @@
                     </div>
 
                     <div class="form-group">
-                      <label class="form-label" for="bill-consumer-no">Consumer / Subscriber ID (Fictional) <span class="req-star">*</span></label>
+                      <label class="form-label" for="bill-consumer-no">Consumer / Subscriber ID <span class="req-star">*</span></label>
                       <input type="text" id="bill-consumer-no" class="form-control" placeholder="e.g. MH-04-8829104" maxlength="24" />
                       <div class="field-error" id="err-bill-consumer"></div>
                     </div>
@@ -3210,13 +3680,13 @@
                     </div>
 
                     <div class="form-group full-width">
-                      <label class="form-label" for="bill-date">Scheduled Payment Date</label>
+                      <label class="form-label" for="bill-date">Payment Date</label>
                       <input type="date" id="bill-date" class="form-control" value="2026-12-09" />
                     </div>
                   </div>
 
                   <div class="btn-row">
-                    <button type="submit" class="btn btn-primary" id="btn-pay-bill">Pay Simulated Bill</button>
+                    <button type="submit" class="btn btn-primary" id="btn-pay-bill">Pay Bill</button>
                     <button type="reset" class="btn">Reset</button>
                   </div>
                 </form>
@@ -3225,7 +3695,7 @@
 
             <section class="portal-panel" aria-labelledby="bill-hist-heading">
               <div class="panel-header">
-                <h2 class="panel-title" id="bill-hist-heading">Simulated Bill Payment History</h2>
+                <h2 class="panel-title" id="bill-hist-heading">Bill Payment History</h2>
               </div>
               <div class="panel-body" style="padding:0;">
                 <div class="table-responsive" style="border:none;">
@@ -3299,7 +3769,7 @@
 
           let valid = true;
           if (!consumerNo) {
-            errConsumer.textContent = 'Enter a fictional consumer or subscriber number.';
+            errConsumer.textContent = 'Enter a consumer or subscriber number.';
             valid = false;
           }
           if (isNaN(amt) || amt < 10 || amt > 100000) {
@@ -3310,7 +3780,7 @@
 
           const btn = container.querySelector('#btn-pay-bill');
           executeWithButtonLoader(btn, () => {
-            const res = recordSimulatedTransaction({
+            const res = recordTransaction({
               accountId: acctId,
               type: 'Debit',
               amount: amt,
@@ -3321,20 +3791,20 @@
               showNotification('error', 'Bill Payment Failed', res.error);
               return;
             }
-            showNotification('success', 'Simulated Bill Payment Recorded', `${category} payment of ${formatINR(amt)} completed (Ref: ${res.transaction.refNo}).`);
+            showNotification('success', 'Bill Payment Recorded', `${category} payment of ${formatINR(amt)} completed (Ref: ${res.transaction.refNo}).`);
             renderPayments(container);
           });
         });
       }
 
-      /* --- 9E. DEPOSITS MODULE (FD/RD SUMMARY + MATHEMATICAL CALCULATOR) --- */
+      /* --- 10E. DEPOSITS MODULE (FD/RD SUMMARY + MATHEMATICAL CALCULATOR) --- */
       function renderDeposits(container) {
         container.innerHTML = `
           <section class="portal-panel" aria-labelledby="dep-list-heading">
             <div class="panel-header navy">
               <h2 class="panel-title" id="dep-list-heading">
                 <svg width="15" height="15" aria-hidden="true"><use href="#ico-deposits"></use></svg>
-                Active Term &amp; Recurring Deposits (Simulated)
+                Active Term &amp; Recurring Deposits
               </h2>
             </div>
             <div class="panel-body">
@@ -3373,7 +3843,7 @@
 
           <section class="portal-panel" aria-labelledby="dep-calc-heading">
             <div class="panel-header">
-              <h2 class="panel-title" id="dep-calc-heading">Illustrative Fixed Deposit (FD) &amp; Recurring Deposit (RD) Maturity Calculator</h2>
+              <h2 class="panel-title" id="dep-calc-heading">Fixed Deposit (FD) &amp; Recurring Deposit (RD) Maturity Calculator</h2>
               <span style="font-size:11.5px; color:#4a5568;">Quarterly Compounding Formula</span>
             </div>
             <div class="panel-body">
@@ -3405,22 +3875,19 @@
                   </div>
 
                   <div class="btn-row">
-                    <button type="submit" class="btn btn-primary" id="btn-calc-deposit">Calculate Illustrative Maturity</button>
+                    <button type="submit" class="btn btn-primary" id="btn-calc-deposit">Calculate Maturity Value</button>
                   </div>
                 </form>
 
                 <div id="calc-result-box">
                   <table class="kv-table">
                     <tbody>
-                      <tr><th>Calculation Basis</th><td>Illustrative Quarterly Compounding ($n = 4$)</td></tr>
+                      <tr><th>Calculation Basis</th><td>Quarterly Compounding (4 Quarters / Year)</td></tr>
                       <tr><th>Total Principal Invested</th><td id="res-dep-principal">INR 1,00,000.00</td></tr>
                       <tr><th>Estimated Interest Earned</th><td id="res-dep-interest" class="amt-cr">INR 14,437.48</td></tr>
-                      <tr><th>Illustrative Maturity Amount</th><td><strong id="res-dep-maturity" style="font-size:14.5px; color:#1e4287;">INR 1,14,437.48</strong></td></tr>
+                      <tr><th>Maturity Amount</th><td><strong id="res-dep-maturity" style="font-size:14.5px; color:#1e4287;">INR 1,14,437.48</strong></td></tr>
                     </tbody>
                   </table>
-                  <p style="font-size:11.5px; color:#667385; margin-top:8px;">
-                    Note: Figures shown are mathematical illustrations based on quarterly compounding and do not represent a binding bank quote or TDS deduction.
-                  </p>
                 </div>
               </div>
             </div>
@@ -3458,7 +3925,6 @@
             maturity = P * Math.pow(1 + r / 4, 4 * years);
           } else {
             totalPrincipal = P * months;
-            // Standard Indian bank quarterly compounded RD formula across monthly installments
             for (let m = months; m >= 1; m--) {
               const tYears = m / 12;
               maturity += P * Math.pow(1 + r / 4, 4 * tYears);
@@ -3477,7 +3943,7 @@
         });
       }
 
-      /* --- 9F. CARDS MODULE (MASKED DEMO DEBIT CARD + LIMITS) --- */
+      /* --- 10F. CARDS MODULE (MASKED DEBIT CARD + LIMITS) --- */
       function renderCards(container) {
         const card = appState.cards[0];
         container.innerHTML = `
@@ -3485,7 +3951,7 @@
             <div class="panel-header navy">
               <h2 class="panel-title" id="cards-heading">
                 <svg width="15" height="15" aria-hidden="true"><use href="#ico-cards"></use></svg>
-                Debit Card Overview &amp; Usage Controls (Simulated)
+                Debit Card Overview &amp; Usage Controls
               </h2>
               <span class="status-pill status-active">${escapeHTML(card.status)}</span>
             </div>
@@ -3497,8 +3963,8 @@
                       <tr><th>Card Number (Masked)</th><td><strong>${escapeHTML(card.maskedNumber)}</strong></td></tr>
                       <tr><th>Card Variant</th><td>${escapeHTML(card.cardType)}</td></tr>
                       <tr><th>Linked Primary Account</th><td>${escapeHTML(card.linkedAccount)}</td></tr>
-                      <tr><th>Embossed Name</th><td>${escapeHTML(card.holderName)}</td></tr>
-                      <tr><th>Expiry (Masked Demo)</th><td>${escapeHTML(card.validThru)} (CVV Never Displayed or Requested)</td></tr>
+                      <tr><th>Embossed Name</th><td>${escapeHTML(appState.customer.name.toUpperCase())}</td></tr>
+                      <tr><th>Valid Thru</th><td>${escapeHTML(card.validThru)}</td></tr>
                       <tr><th>Card Status</th><td><span class="status-pill status-active">${escapeHTML(card.status)}</span></td></tr>
                     </tbody>
                   </table>
@@ -3529,7 +3995,7 @@
                       </tbody>
                     </table>
                     <div class="btn-row">
-                      <button type="submit" class="btn btn-primary" id="btn-save-card-limits">Update Simulated Card Limits</button>
+                      <button type="submit" class="btn btn-primary" id="btn-save-card-limits">Update Card Limits</button>
                     </div>
                   </form>
                 </div>
@@ -3548,12 +4014,12 @@
             card.internationalEnabled = container.querySelector('#chk-card-intl').checked;
             card.contactlessEnabled = container.querySelector('#chk-card-nfc').checked;
             saveState();
-            showNotification('success', 'Simulated Card Preferences Updated', `Updated limits for ${card.maskedNumber} in local demonstration profile.`);
+            showNotification('success', 'Card Preferences Updated', `Updated limits for ${card.maskedNumber}.`);
           });
         });
       }
 
-      /* --- 9G. STATEMENTS MODULE (SEARCH, FILTER, SORT, PAGINATION, CSV & PRINT) --- */
+      /* --- 10G. STATEMENTS MODULE (SEARCH, FILTER, SORT, PAGINATION, CSV & PRINT) --- */
       function renderStatements(container) {
         let filterAccount = getPrimaryAccount().id;
         let filterType = 'ALL';
@@ -3574,7 +4040,7 @@
               </h2>
               <div style="display:flex; gap:6px;" class="no-print">
                 <button type="button" class="btn btn-sm" id="stmt-add-txn">+ Add Transaction</button>
-                <button type="button" class="btn btn-sm" id="stmt-export-csv">Download Sample CSV</button>
+                <button type="button" class="btn btn-sm" id="stmt-export-csv">Download CSV Statement</button>
                 <button type="button" class="btn btn-sm" id="stmt-print-btn">Print Statement</button>
               </div>
             </div>
@@ -3668,12 +4134,12 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'Yono_SBI_Demo_Statement_2026.csv';
+            a.download = 'Yono_SBI_Account_Statement_2026.csv';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            showNotification('success', 'Sample Statement Downloaded', `Exported ${rows.length} simulated statement entries to CSV.`);
+            showNotification('success', 'Statement Downloaded', `Exported ${rows.length} statement entries to CSV.`);
           }, 220);
         });
 
@@ -3786,7 +4252,7 @@
         renderStatementTable();
       }
 
-      /* --- 9H. SERVICES MODULE --- */
+      /* --- 10H. SERVICES MODULE --- */
       function renderServices(container) {
         container.innerHTML = `
           <div class="grid-2">
@@ -3794,7 +4260,7 @@
               <div class="panel-header navy">
                 <h2 class="panel-title" id="srv-req-heading">
                   <svg width="15" height="15" aria-hidden="true"><use href="#ico-services"></use></svg>
-                  Submit Customer Service Request (Simulated)
+                  Submit Customer Service Request
                 </h2>
               </div>
               <div class="panel-body">
@@ -3810,7 +4276,7 @@
                     </div>
                     <div class="form-group full-width">
                       <label class="form-label" for="srv-remarks">Request Remarks / Delivery Preference <span class="req-star">*</span></label>
-                      <textarea id="srv-remarks" class="form-control" rows="3" placeholder="Enter details for this simulated service request..." maxlength="160"></textarea>
+                      <textarea id="srv-remarks" class="form-control" rows="3" placeholder="Enter details for this service request..." maxlength="160"></textarea>
                       <div class="field-error" id="err-srv-remarks"></div>
                     </div>
                   </div>
@@ -3830,7 +4296,7 @@
                   <tbody>
                     <tr><th>Home Branch</th><td>${escapeHTML(appState.customer.homeBranch)}</td></tr>
                     <tr><th>Branch Code &amp; IFSC</th><td>Code: ${escapeHTML(appState.customer.branchCode)} | IFSC: ${escapeHTML(appState.customer.ifsc)}</td></tr>
-                    <tr><th>MICR Code (Fictional)</th><td>400002045</td></tr>
+                    <tr><th>MICR Code</th><td>400002045</td></tr>
                     <tr><th>Branch Working Hours</th><td>Mon–Fri: 10:00 AM – 4:00 PM | 1st, 3rd, 5th Sat: 10:00 AM – 4:00 PM</td></tr>
                     <tr><th>Cheque Book Eligibility</th><td>Eligible for 25-leaf Personalized Multi-City Cheque Book</td></tr>
                   </tbody>
@@ -3914,16 +4380,16 @@
               date: '2026-12-09',
               category: srvTypeDd.getValue(),
               description: `${remarks} [${srvAcctDd.getValue()}]`,
-              status: 'Submitted (Demo)'
+              status: 'Submitted'
             });
             saveState();
-            showNotification('success', 'Simulated Service Request Registered', `Request ${newId} logged in your local demonstration history.`);
+            showNotification('success', 'Service Request Registered', `Request ${newId} logged in your service request history.`);
             renderServices(container);
           });
         });
       }
 
-      /* --- 9I. PROFILE MODULE --- */
+      /* --- 10I. PROFILE MODULE (INCLUDES EDITABLE CUSTOMER NAME) --- */
       function renderProfile(container) {
         container.innerHTML = `
           <div class="grid-2">
@@ -3931,27 +4397,38 @@
               <div class="panel-header navy">
                 <h2 class="panel-title" id="prof-cust-heading">
                   <svg width="15" height="15" aria-hidden="true"><use href="#ico-profile"></use></svg>
-                  Fictional Customer Profile Details
+                  Customer Profile Details
                 </h2>
               </div>
               <div class="panel-body">
-                <table class="kv-table">
-                  <tbody>
-                    <tr><th>Full Name</th><td><strong>${escapeHTML(appState.customer.name)}</strong></td></tr>
-                    <tr><th>CIF Number</th><td>${escapeHTML(appState.customer.cif)}</td></tr>
-                    <tr><th>PAN (Masked)</th><td>${escapeHTML(appState.customer.panMasked)}</td></tr>
-                    <tr><th>Registered Mobile</th><td>${escapeHTML(appState.customer.mobileMasked)}</td></tr>
-                    <tr><th>Registered Email</th><td>${escapeHTML(appState.customer.email)}</td></tr>
-                    <tr><th>Communication Address</th><td>${escapeHTML(appState.customer.address)}</td></tr>
-                    <tr><th>KYC Status</th><td><span class="status-pill status-active">${escapeHTML(appState.customer.kycStatus)}</span></td></tr>
-                  </tbody>
-                </table>
+                <form id="profile-name-form" novalidate>
+                  <table class="kv-table">
+                    <tbody>
+                      <tr>
+                        <th><label for="prof-cust-name-input">Full Name <span class="req-star">*</span></label></th>
+                        <td>
+                          <input type="text" id="prof-cust-name-input" class="form-control" value="${escapeHTML(appState.customer.name)}" maxlength="50" />
+                          <div class="field-error" id="err-prof-cust-name"></div>
+                        </td>
+                      </tr>
+                      <tr><th>CIF Number</th><td>${escapeHTML(appState.customer.cif)}</td></tr>
+                      <tr><th>PAN (Masked)</th><td>${escapeHTML(appState.customer.panMasked)}</td></tr>
+                      <tr><th>Registered Mobile</th><td>${escapeHTML(appState.customer.mobileMasked)}</td></tr>
+                      <tr><th>Registered Email</th><td>${escapeHTML(appState.customer.email)}</td></tr>
+                      <tr><th>Communication Address</th><td>${escapeHTML(appState.customer.address)}</td></tr>
+                      <tr><th>KYC Status</th><td><span class="status-pill status-active">${escapeHTML(appState.customer.kycStatus)}</span></td></tr>
+                    </tbody>
+                  </table>
+                  <div class="btn-row">
+                    <button type="submit" class="btn btn-primary" id="btn-save-cust-name">Update Customer Name</button>
+                  </div>
+                </form>
               </div>
             </section>
 
             <section class="portal-panel" aria-labelledby="prof-pref-heading">
               <div class="panel-header">
-                <h2 class="panel-title" id="prof-pref-heading">Demo Application &amp; Communication Preferences</h2>
+                <h2 class="panel-title" id="prof-pref-heading">Account &amp; Communication Preferences</h2>
               </div>
               <div class="panel-body">
                 <form id="profile-pref-form">
@@ -3964,20 +4441,39 @@
                       <label class="form-label">Communication &amp; Privacy Toggles</label>
                       <div class="checkbox-group" style="flex-direction:column; gap:8px;">
                         <label class="choice-label"><input type="checkbox" id="pref-hide-bal" ${appState.preferences.hideBalance ? 'checked' : ''} /> Mask Account Balance by Default in Header &amp; Tables</label>
-                        <label class="choice-label"><input type="checkbox" id="pref-sms" ${appState.preferences.smsAlerts ? 'checked' : ''} /> Simulated SMS Transaction Alerts</label>
+                        <label class="choice-label"><input type="checkbox" id="pref-sms" ${appState.preferences.smsAlerts ? 'checked' : ''} /> SMS Transaction Alerts</label>
                         <label class="choice-label"><input type="checkbox" id="pref-email" ${appState.preferences.emailStatements ? 'checked' : ''} /> Monthly Electronic Statement Subscription</label>
                       </div>
                     </div>
                   </div>
                   <div class="btn-row">
                     <button type="submit" class="btn btn-primary" id="btn-save-prefs">Save Preferences</button>
-                    <button type="button" class="btn" id="btn-prof-reset">Restore Factory Demo Data</button>
+                    <button type="button" class="btn" id="btn-change-mpin-prof">Change 6-Digit MPIN</button>
                   </div>
                 </form>
               </div>
             </section>
           </div>
         `;
+
+        container.querySelector('#profile-name-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = container.querySelector('#prof-cust-name-input');
+          const err = container.querySelector('#err-prof-cust-name');
+          err.textContent = '';
+          const newName = inp.value.trim();
+          if (!newName) {
+            err.textContent = 'Customer name is required.';
+            return;
+          }
+          executeWithButtonLoader(container.querySelector('#btn-save-cust-name'), () => {
+            appState.customer.name = newName;
+            appState.cards[0].holderName = newName.toUpperCase();
+            saveState();
+            updateHeaderSummary();
+            showNotification('success', 'Customer Name Saved', `Customer name updated to "${newName}".`);
+          }, 220);
+        });
 
         const defAcctDd = createGovernmentDropdown(container.querySelector('#dd-prof-default-acct'), {
           id: 'prof-acct',
@@ -4000,35 +4496,65 @@
             appState.preferences.emailStatements = container.querySelector('#pref-email').checked;
             saveState();
             updateHeaderSummary();
-            showNotification('success', 'Preferences Saved', 'Demo application preferences have been updated in localStorage.');
+            showNotification('success', 'Preferences Saved', 'Account and communication preferences have been updated.');
           });
         });
 
-        container.querySelector('#btn-prof-reset').addEventListener('click', confirmResetDemoData);
+        container.querySelector('#btn-change-mpin-prof').addEventListener('click', () => {
+          openModal({
+            title: 'Set New 6-Digit MPIN',
+            bodyHTML: `
+              <div class="form-group">
+                <label class="form-label">Enter New 6-Digit Numeric MPIN <span class="req-star">*</span></label>
+                ${renderSixPinBoxesHTML('modal-new-pin')}
+                <div class="field-error" id="err-modal-new-pin"></div>
+              </div>
+            `,
+            buttons: [
+              { label: 'Cancel', onClick: () => closeModal() },
+              {
+                label: 'Save New MPIN',
+                primary: true,
+                onClick: (btn) => {
+                  const val = pinW.getValue();
+                  const err = document.getElementById('err-modal-new-pin');
+                  if (!/^\d{6}$/.test(val)) {
+                    err.textContent = 'Enter all 6 numeric digits.';
+                    return;
+                  }
+                  executeWithButtonLoader(btn, () => {
+                    appState.auth.pin = val;
+                    saveState();
+                    closeModal();
+                    showNotification('success', 'MPIN Updated', 'Your 6-digit login MPIN has been updated.');
+                  }, 220);
+                }
+              }
+            ]
+          });
+          const pinW = bindSixBoxPinWidget(document.getElementById('modal-new-pin-grid'), 'modal-new-pin-val');
+          setTimeout(() => pinW.focusFirst(), 30);
+        });
       }
 
-      /* --- 9J. HELP & SUPPORT MODULE --- */
+      /* --- 10J. HELP & SUPPORT MODULE --- */
       function renderHelp(container) {
         const faqs = [
           {
-            q: 'What is the purpose of this YONO SBI web application?',
-            a: 'This is an unofficial UI demonstration prototype built in vanilla HTML, CSS, and JavaScript replicating a 2020–2022 Indian government banking interface. All customer records, balances, and transactions are simulated locally in your browser.'
+            q: 'How do I add a transaction and see it reflect in A/C Balance and Statement?',
+            a: 'Use the "+ Add Transaction" button on the Dashboard or Statements page, or submit a Fund Transfer or Bill Payment. Every Credit or Debit immediately updates the top A/C Balance bar and appears in the Statements ledger.'
           },
           {
-            q: 'How do I add a transaction and see it reflect in A/C Balance and Statement?',
-            a: 'Use the "+ Add Ledger Entry (Demo)" button on the Dashboard or Statements page, or submit a simulated Fund Transfer or Bill Payment. Every simulated Credit or Debit immediately updates the top A/C Balance bar and appears in the Statements ledger.'
+            q: 'How do I edit the Customer Name or update my 6-digit MPIN?',
+            a: 'Click "Edit" next to your name in the top header bar or visit the Profile tab to update your Customer Name or set a new 6-digit login MPIN.'
           },
           {
             q: 'How do I operate the searchable dropdowns using only a keyboard?',
             a: 'Press Enter, Space, or Arrow Down on any dropdown trigger to open it. Type characters to filter options, press Arrow Up/Down or Home/End to move through choices, press Enter to select, Escape to cancel without changing selection, or Tab to move to the next form field.'
           },
           {
-            q: 'How does Add to Home Screen work for a single index.html file?',
-            a: 'On Android Chrome or iOS Safari, open the browser menu and select "Add to Home Screen" or "Install App". Because the entire project is self-contained in one index.html file without an external manifest.json or service worker file, browsers create a standalone home-screen shortcut with embedded SVG icon metadata, while full offline background caching requires multi-file hosting.'
-          },
-          {
-            q: 'Does this prototype store or transmit real banking credentials?',
-            a: 'No. This application has zero backend network calls and never requests or stores real passwords, MPINs, OTPs, debit card CVVs, or UPI PINs.'
+            q: 'How does Add to Home Screen work on smartphones?',
+            a: 'On Android Chrome or iOS Safari, open the browser menu and select "Add to Home Screen" or "Install App" to launch Yono SBI directly from your device home screen.'
           }
         ];
 
@@ -4072,7 +4598,7 @@
               <div class="panel-body">
                 <div class="form-group" style="margin-bottom:12px;">
                   <label class="form-label" for="help-search-input">Search Help Topics</label>
-                  <input type="search" id="help-search-input" class="form-control" placeholder="Search keyboard navigation, balance simulation, home screen..." />
+                  <input type="search" id="help-search-input" class="form-control" placeholder="Search keyboard navigation, balance updates, home screen..." />
                 </div>
                 <div id="help-faq-mount"></div>
               </div>
@@ -4085,10 +4611,9 @@
               <div class="panel-body">
                 <table class="kv-table">
                   <tbody>
-                    <tr><th>Application Name</th><td>Yono SBI (Unofficial UI Demonstration Prototype)</td></tr>
-                    <tr><th>Version &amp; Build</th><td>Version 1.0 | Build 09.12.26.04.25.p</td></tr>
-                    <tr><th>Architecture</th><td>Single Self-Contained index.html (Vanilla HTML5, CSS3, ES6+ JS)</td></tr>
-                    <tr><th>Simulated Support Desk (Fictional)</th><td>1800-000-0000 (Demonstration Placeholder Only)</td></tr>
+                    <tr><th>Application Name</th><td>Yono SBI</td></tr>
+                    <tr><th>Version &amp; Build</th><td>Version 1.0 | Build 09.12.26.04.40.PO</td></tr>
+                    <tr><th>Customer Support Helpline</th><td>1800-1234 / 1800-2100 (24x7 Toll-Free)</td></tr>
                     <tr><th>Accessibility Standard</th><td>Full Keyboard Operability, ARIA Live Regions, Focus Trapping, High Contrast</td></tr>
                   </tbody>
                 </table>
@@ -4107,7 +4632,7 @@
       }
 
       /* ======================================================================
-         MODULE 10: NAVIGATION ROUTING & MOBILE MENU CONTROLLER
+         MODULE 11: NAVIGATION ROUTING & MOBILE MENU CONTROLLER
          ====================================================================== */
       const ROUTE_TITLES = {
         dashboard: 'Dashboard',
@@ -4128,7 +4653,6 @@
         currentSubTab = subTab;
         dropdownRegistry = [];
 
-        // Update Active Nav States
         document.querySelectorAll('.nav-item').forEach(item => {
           const isMatch = item.dataset.nav === route;
           item.classList.toggle('active', isMatch);
@@ -4140,7 +4664,6 @@
           }
         });
 
-        // Collapse mobile nav after selection
         const navList = document.getElementById('primary-nav-list');
         const mobileBtn = document.getElementById('btn-mobile-menu');
         if (navList && mobileBtn) {
@@ -4173,24 +4696,30 @@
         }
       }
 
-      function confirmResetDemoData() {
+      function confirmResetAccountData() {
         openModal({
-          title: 'Confirm Demo Ledger Reset',
+          title: 'Confirm Account Ledger Reset',
           bodyHTML: `
-            <p style="margin-top:0;">This will restore all fictional account balances, statements, beneficiaries, and preferences to the default demonstration state.</p>
+            <p style="margin-top:0;">This will restore account balances, statements, and beneficiaries to initial values while preserving your login MPIN.</p>
           `,
           buttons: [
             { label: 'Cancel', onClick: () => closeModal() },
             {
-              label: 'Reset Demo Data',
+              label: 'Reset Ledger',
               primary: true,
               onClick: (btn) => {
                 executeWithButtonLoader(btn, () => {
+                  const savedPin = appState.auth.pin;
+                  const savedName = appState.customer.name;
                   appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+                  appState.auth.pin = savedPin;
+                  appState.auth.isAuthenticated = true;
+                  appState.customer.name = savedName;
+                  appState.cards[0].holderName = savedName.toUpperCase();
                   saveState();
                   updateHeaderSummary();
                   closeModal();
-                  showNotification('info', 'Demo Data Restored', 'All balances and simulated ledger entries have been reset to initial defaults.');
+                  showNotification('info', 'Ledger Restored', 'Account balances and statements have been restored to initial defaults.');
                   renderCurrentRoute();
                 });
               }
@@ -4201,7 +4730,7 @@
 
       function openInstallGuideModal() {
         openModal({
-          title: 'Add to Home Screen & Single-File Architecture Notes',
+          title: 'Add to Home Screen Guide',
           bodyHTML: `
             <table class="kv-table">
               <tbody>
@@ -4214,8 +4743,8 @@
                   <td>Tap the <strong>Share</strong> icon in Safari and select <strong>Add to Home Screen</strong>.</td>
                 </tr>
                 <tr>
-                  <th>Single-File Platform Scope</th>
-                  <td>Because this entire application is delivered in one self-contained <code>index.html</code> file without separate <code>manifest.json</code> or Service Worker files, mobile browsers launch it with the embedded Yono SBI icon and standalone viewport settings, whereas full offline service-worker caching requires multi-file web server hosting.</td>
+                  <th>Standalone Shortcut</th>
+                  <td>This single-file web application configures the Yono SBI home-screen icon and mobile viewport for quick home-screen access.</td>
                 </tr>
               </tbody>
             </table>
@@ -4225,12 +4754,9 @@
       }
 
       /* ======================================================================
-         MODULE 11: INITIALIZATION & GLOBAL KEYBOARD LISTENERS
+         MODULE 12: INITIALIZATION & GLOBAL KEYBOARD LISTENERS
          ====================================================================== */
       function init() {
-        updateHeaderSummary();
-
-        // Top balance hide/show toggle
         document.getElementById('btn-toggle-top-bal').addEventListener('click', () => {
           appState.preferences.hideBalance = !appState.preferences.hideBalance;
           saveState();
@@ -4238,7 +4764,9 @@
           renderCurrentRoute();
         });
 
-        // Mobile menu toggle
+        document.getElementById('btn-quick-edit-name').addEventListener('click', openEditCustomerNameModal);
+        document.getElementById('btn-portal-logout').addEventListener('click', logoutPortal);
+
         const mobileMenuBtn = document.getElementById('btn-mobile-menu');
         const navList = document.getElementById('primary-nav-list');
         mobileMenuBtn.addEventListener('click', () => {
@@ -4246,7 +4774,6 @@
           mobileMenuBtn.setAttribute('aria-expanded', String(open));
         });
 
-        // Primary navigation & submenu clicks + Arrow Left/Right horizontal keyboard nav
         const topNavButtons = Array.from(document.querySelectorAll('.nav-btn'));
         topNavButtons.forEach((btn, idx) => {
           btn.addEventListener('click', () => {
@@ -4302,11 +4829,17 @@
           btn.addEventListener('click', () => navigateTo(btn.dataset.route));
         });
 
-        document.getElementById('btn-reset-demo-data').addEventListener('click', confirmResetDemoData);
+        document.getElementById('btn-reset-ledger-footer').addEventListener('click', confirmResetAccountData);
         document.getElementById('btn-install-guide').addEventListener('click', openInstallGuideModal);
         document.getElementById('footer-pwa-btn').addEventListener('click', openInstallGuideModal);
+        document.getElementById('auth-install-btn').addEventListener('click', openInstallGuideModal);
 
-        renderCurrentRoute();
+        // Enforce MPIN authentication on initial load
+        if (appState.auth && appState.auth.isAuthenticated && appState.auth.pin.length === 6) {
+          enterAuthenticatedPortal();
+        } else {
+          renderAuthView();
+        }
       }
 
       if (document.readyState === 'loading') {
