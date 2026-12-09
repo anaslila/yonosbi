@@ -230,7 +230,7 @@
     }
 
     /* ==========================================================================
-       4. TOP HEADER, BRANDING & A/C BALANCE BAR
+       4. DESKTOP TOP HEADER, BRANDING & A/C BALANCE BAR
        ========================================================================== */
     .portal-header {
       background-color: var(--bg-surface);
@@ -291,7 +291,7 @@
       margin-top: 2px;
     }
 
-    /* Top A/C Balance & Customer Summary Strip */
+    /* Desktop Top A/C Balance & Customer Summary Strip */
     .header-account-strip {
       display: flex;
       flex-wrap: wrap;
@@ -377,7 +377,90 @@
     }
 
     /* ==========================================================================
-       5. PRIMARY GOVERNMENT PORTAL NAVIGATION (DESKTOP HORIZONTAL + MOBILE MENU)
+       5. MOBILE APP TOP BAR, DRAWER & BOTTOM SCANNER BAR (<= 768PX)
+       ========================================================================== */
+    .mobile-app-topbar {
+      display: none;
+    }
+
+    .mobile-bottom-bar {
+      display: none;
+    }
+
+    .mobile-drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 25, 42, 0.52);
+      z-index: 950;
+    }
+
+    .mobile-drawer-backdrop.open {
+      display: block;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 270px;
+      max-width: 82vw;
+      background-color: #ffffff;
+      border-right: 2px solid var(--sbi-navy);
+      z-index: 960;
+      display: flex;
+      flex-direction: column;
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+    }
+
+    .mobile-drawer-hdr {
+      background-color: var(--sbi-navy);
+      color: #ffffff;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--sbi-cyan);
+    }
+
+    .mobile-drawer-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .mobile-drawer-list li {
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .mobile-drawer-btn {
+      width: 100%;
+      background: #ffffff;
+      border: none;
+      padding: 11px 14px;
+      font-family: var(--font-main);
+      font-size: 13.5px;
+      font-weight: bold;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .mobile-drawer-btn.active {
+      background-color: var(--sbi-blue-light);
+      color: var(--sbi-navy);
+      border-left: 4px solid var(--sbi-blue);
+    }
+
+    /* ==========================================================================
+       6. DESKTOP PRIMARY HORIZONTAL NAVIGATION BAR
        ========================================================================== */
     .main-nav-bar {
       background-color: var(--sbi-navy);
@@ -392,20 +475,6 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-    }
-
-    .mobile-nav-header {
-      display: none;
-      width: 100%;
-      padding: 8px 12px;
-      align-items: center;
-      justify-content: space-between;
-      color: #ffffff;
-    }
-
-    .mobile-current-label {
-      font-weight: bold;
-      font-size: 14px;
     }
 
     .nav-list {
@@ -539,7 +608,7 @@
     }
 
     /* ==========================================================================
-       6. MAIN LAYOUT CONTAINER & BOXY GOVERNMENT PORTAL PANELS
+       7. MAIN LAYOUT CONTAINER & BOXY GOVERNMENT PORTAL PANELS
        ========================================================================== */
     .main-wrapper {
       max-width: 1260px;
@@ -592,18 +661,6 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
     }
 
     /* Key-Value Summary Box Table */
@@ -676,7 +733,137 @@
     }
 
     /* ==========================================================================
-       7. INTERNAL NOTIFICATION SYSTEM (NO BROWSER ALERTS)
+       8. MOBILE DASHBOARD SPECIFIC BLOCKS (MATCHING REFERENCE SCREENSHOT)
+       ========================================================================== */
+    .mobile-dashboard-view {
+      display: none;
+    }
+
+    .desktop-dashboard-view {
+      display: block;
+    }
+
+    .mob-savings-card {
+      background-color: var(--sbi-navy);
+      border: 1px solid #0d1a33;
+      color: #ffffff;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .mob-savings-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #2e4b82;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mob-savings-title {
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #d6e4ff;
+    }
+
+    .mob-ac-num {
+      font-size: 15px;
+      font-weight: bold;
+      letter-spacing: 0.8px;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .mob-bal-label {
+      font-size: 11px;
+      color: #b8ccf0;
+      text-transform: uppercase;
+    }
+
+    .mob-bal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 2px;
+      margin-bottom: 12px;
+    }
+
+    .mob-bal-val {
+      font-size: 21px;
+      font-weight: bold;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mob-stmt-action-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--sbi-blue);
+      border: 1px solid #4975c7;
+      padding: 8px 10px;
+    }
+
+    .mob-stmt-link-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-family: var(--font-main);
+      font-size: 12.5px;
+      font-weight: bold;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 2px 0;
+      text-align: left;
+    }
+
+    .mob-services-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border-light);
+      border-left: 1px solid var(--border-light);
+    }
+
+    .mob-grid-tile {
+      background-color: #ffffff;
+      border: none;
+      border-right: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 13px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: var(--font-main);
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--sbi-navy);
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .mob-grid-tile:active,
+    .mob-grid-tile:hover {
+      background-color: var(--sbi-blue-light);
+    }
+
+    .mob-tile-icon-box {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border-mid);
+      background-color: var(--sbi-blue-tint);
+      color: var(--sbi-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       9. INTERNAL NOTIFICATION SYSTEM (NO BROWSER ALERTS)
        ========================================================================== */
     .notification-dock {
       max-width: 1260px;
@@ -760,7 +947,7 @@
     }
 
     /* ==========================================================================
-       8. GOVERNMENT PORTAL BUTTONS (RECTANGULAR, PRESS STATE, SPINNER)
+       10. GOVERNMENT PORTAL BUTTONS (RECTANGULAR, PRESS STATE, SPINNER)
        ========================================================================== */
     .btn {
       display: inline-flex;
@@ -846,7 +1033,7 @@
     }
 
     /* ==========================================================================
-       9. FORMS & INPUT CONTROLS (BOXY, LABELED, INLINE VALIDATION)
+       11. FORMS & INPUT CONTROLS (BOXY, LABELED, INLINE VALIDATION)
        ========================================================================== */
     .form-grid {
       display: grid;
@@ -933,7 +1120,7 @@
     }
 
     /* ==========================================================================
-       10. CUSTOM ACCESSIBLE SEARCHABLE & SORTABLE GOVERNMENT DROPDOWN
+       12. CUSTOM ACCESSIBLE SEARCHABLE & SORTABLE GOVERNMENT DROPDOWN
        ========================================================================== */
     .sbi-dropdown {
       position: relative;
@@ -1095,7 +1282,7 @@
     }
 
     /* ==========================================================================
-       11. TRADITIONAL BORDERED DATA TABLES, SEARCH & PAGINATION
+       13. TRADITIONAL BORDERED DATA TABLES, SEARCH & PAGINATION
        ========================================================================== */
     .table-controls {
       display: flex;
@@ -1223,7 +1410,7 @@
     }
 
     /* ==========================================================================
-       12. GOVERNMENT-STYLE MODAL DIALOG WINDOWS
+       14. GOVERNMENT-STYLE MODAL DIALOG WINDOWS
        ========================================================================== */
     .modal-backdrop {
       display: none;
@@ -1296,7 +1483,7 @@
     }
 
     /* ==========================================================================
-       13. SECTION TABS & ACCORDION FAQ
+       15. SECTION TABS & ACCORDION FAQ
        ========================================================================== */
     .sub-tabs {
       display: flex;
@@ -1367,7 +1554,7 @@
     }
 
     /* ==========================================================================
-       14. FOOTER & PRINT STYLES
+       16. FOOTER & PRINT STYLES
        ========================================================================== */
     .portal-footer {
       background-color: var(--sbi-navy);
@@ -1404,12 +1591,9 @@
     }
 
     /* ==========================================================================
-       15. RESPONSIVE MEDIA QUERIES (TABLET & SMARTPHONE)
+       17. RESPONSIVE MEDIA QUERIES (TABLET & SMARTPHONE APP VIEW)
        ========================================================================== */
     @media (max-width: 960px) {
-      .grid-3, .grid-4 {
-        grid-template-columns: repeat(2, 1fr);
-      }
       .header-account-strip {
         width: 100%;
       }
@@ -1420,56 +1604,185 @@
     }
 
     @media (max-width: 768px) {
-      .grid-2, .grid-3, .grid-4, .form-grid {
+      .grid-2, .form-grid {
         grid-template-columns: 1fr;
       }
 
-      .mobile-nav-header {
+      /* Hide Desktop Header & Horizontal Bar on Mobile */
+      .header-inner,
+      .main-nav-bar,
+      .utility-bar {
+        display: none !important;
+      }
+
+      /* Mobile Top Bar: Left Nav Icon + App Logo | Right Profile Initials + Logout */
+      .mobile-app-topbar {
         display: flex;
-      }
-
-      .nav-list {
-        display: none;
-        flex-direction: column;
-        border-top: 1px solid #2b4475;
-      }
-
-      .nav-list.mobile-open {
-        display: flex;
-      }
-
-      .nav-item {
-        border-right: none;
-        border-bottom: 1px solid #2b4475;
-      }
-
-      .nav-btn {
-        width: 100%;
+        align-items: center;
         justify-content: space-between;
-        padding: 11px 14px;
-      }
-
-      .nav-submenu {
-        position: static;
-        border: none;
-        border-top: 1px solid #2b4475;
-        box-shadow: none;
-      }
-
-      .submenu-btn {
-        background-color: #102140;
-        color: #e6eefc;
-        padding-left: 26px;
-      }
-
-      .submenu-btn:hover, .submenu-btn:focus {
-        background-color: var(--sbi-blue);
+        padding: 8px 12px;
+        background-color: var(--sbi-navy);
         color: #ffffff;
+        border-bottom: 2px solid var(--sbi-cyan);
+      }
+
+      .mob-top-left {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .mob-nav-trigger {
+        background-color: var(--sbi-blue);
+        border: 1px solid #4e77c4;
+        color: #ffffff;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+      }
+
+      .mob-app-logo {
+        width: 34px;
+        height: 34px;
+        object-fit: cover;
+        border: 1px solid #ffffff;
+        background-color: #ffffff;
+        display: block;
+      }
+
+      .mob-app-brand-text {
+        font-size: 15px;
+        font-weight: bold;
+        letter-spacing: 0.3px;
+      }
+
+      .mob-top-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .mob-initials-badge {
+        width: 34px;
+        height: 34px;
+        background-color: var(--sbi-blue-light);
+        color: var(--sbi-navy);
+        border: 1px solid #ffffff;
+        font-weight: bold;
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-family: var(--font-main);
+        padding: 0;
+      }
+
+      .mob-logout-icon-btn {
+        background-color: #a61c1c;
+        border: 1px solid #ffffff;
+        color: #ffffff;
+        height: 34px;
+        padding: 0 8px;
+        font-size: 11px;
+        font-weight: bold;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        cursor: pointer;
+        font-family: var(--font-main);
+      }
+
+      /* Toggle Mobile vs Desktop Dashboard Layout */
+      .desktop-dashboard-view {
+        display: none;
+      }
+
+      .mobile-dashboard-view {
+        display: block;
+      }
+
+      .main-wrapper {
+        margin-top: 10px;
+        margin-bottom: 76px;
+        padding: 0 10px;
+      }
+
+      .portal-footer {
+        padding-bottom: calc(74px + var(--safe-bottom));
+      }
+
+      /* Mobile Bottom Navigation Bar with Center QR Scanner */
+      .mobile-bottom-bar {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        align-items: end;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ffffff;
+        border-top: 2px solid var(--sbi-navy);
+        padding: 4px 2px calc(4px + var(--safe-bottom)) 2px;
+        z-index: 800;
+      }
+
+      .mob-btm-item {
+        background: none;
+        border: none;
+        color: var(--text-secondary);
+        font-family: var(--font-main);
+        font-size: 10.5px;
+        font-weight: bold;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 4px 2px;
+        cursor: pointer;
+      }
+
+      .mob-btm-item.active {
+        color: var(--sbi-blue);
+      }
+
+      .mob-btm-scanner-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-top: -18px;
+      }
+
+      .mob-btm-scanner-btn {
+        width: 46px;
+        height: 46px;
+        background-color: var(--sbi-navy);
+        border: 2px solid #ffffff;
+        outline: 1px solid var(--sbi-navy);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+      }
+
+      .mob-btm-scanner-label {
+        font-size: 10.5px;
+        font-weight: bold;
+        color: var(--sbi-navy);
+        margin-top: 2px;
       }
     }
 
     @media print {
-      .main-nav-bar, .utility-bar, .notification-dock, .btn, .table-controls, .table-footer, .portal-footer, .no-print, .btn-logout-top {
+      .main-nav-bar, .utility-bar, .notification-dock, .btn, .table-controls, .table-footer, .portal-footer, .no-print, .btn-logout-top, .mobile-app-topbar, .mobile-bottom-bar {
         display: none !important;
       }
       body {
@@ -1582,6 +1895,34 @@
         <rect x="4" y="11" width="16" height="10"></rect>
         <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
       </symbol>
+      <symbol id="ico-mobile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+        <rect x="6" y="2" width="12" height="20"></rect>
+        <line x1="11" y1="18" x2="13" y2="18"></line>
+      </symbol>
+      <symbol id="ico-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+        <polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2"></polygon>
+      </symbol>
+      <symbol id="ico-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+        <path d="M12 2L4 5v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V5l-8-3z"></path>
+      </symbol>
+      <symbol id="ico-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+        <line x1="4" y1="20" x2="20" y2="20"></line>
+        <rect x="6" y="12" width="3" height="8"></rect>
+        <rect x="11" y="7" width="3" height="13"></rect>
+        <rect x="16" y="4" width="3" height="16"></rect>
+      </symbol>
+      <symbol id="ico-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+        <line x1="7" y1="7" x2="7.01" y2="7"></line>
+      </symbol>
+      <symbol id="ico-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+        <rect x="3" y="3" width="7" height="7"></rect>
+        <rect x="14" y="3" width="7" height="7"></rect>
+        <rect x="3" y="14" width="7" height="7"></rect>
+        <rect x="14" y="14" width="3" height="3"></rect>
+        <line x1="20" y1="14" x2="20" y2="21"></line>
+        <line x1="14" y1="20" x2="18" y2="20"></line>
+      </symbol>
     </defs>
   </svg>
 
@@ -1598,7 +1939,7 @@
             <div style="font-size:11px; color:#c8d8f0;">Personal &amp; Retail Internet Banking</div>
           </div>
         </div>
-        <div style="font-size:11.5px; color:#d9e4f5;">Version 1.0 | Build 09.12.26.04.40.PO</div>
+        <div style="font-size:11.5px; color:#d9e4f5;">Version 1.0 | Build 09.12.26.04.55.p</div>
       </div>
     </header>
 
@@ -1618,7 +1959,7 @@
       <div class="footer-inner">
         <div>
           <strong>Yono SBI — Internet Banking Portal</strong><br />
-          <span>Version 1.0 | Build 09.12.26.04.40.PO | Personal &amp; Retail Banking Services</span>
+          <span>Version 1.0 | Build 09.12.26.04.55.p | Personal &amp; Retail Banking Services</span>
         </div>
         <div class="footer-links">
           <button type="button" id="auth-install-btn">Add to Home Screen Guide</button>
@@ -1632,6 +1973,25 @@
        ======================================================================== -->
   <div id="portal-shell" style="display:none;">
     <header class="portal-header">
+      <!-- MOBILE APP TOP BAR: Left Nav Icon + App Logo | Right Profile Initials + Logout -->
+      <div class="mobile-app-topbar">
+        <div class="mob-top-left">
+          <button type="button" class="mob-nav-trigger" id="btn-mobile-drawer-open" aria-label="Open Navigation Menu" aria-expanded="false">
+            <svg width="18" height="18" aria-hidden="true"><use href="#ico-menu"></use></svg>
+          </button>
+          <img src="https://odishatazanews.com/wp-content/uploads/2023/07/unnamed.png" alt="Yono SBI Logo" class="mob-app-logo" />
+          <span class="mob-app-brand-text">YONO SBI</span>
+        </div>
+        <div class="mob-top-right">
+          <button type="button" class="mob-initials-badge" id="btn-mob-initials" title="Open Customer Profile" aria-label="Customer Profile">DK</button>
+          <button type="button" class="mob-logout-icon-btn" id="btn-mob-logout" title="Logout">
+            <svg width="13" height="13" aria-hidden="true"><use href="#ico-logout"></use></svg>
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- DESKTOP TOP HEADER (PRESERVED EXACTLY) -->
       <div class="header-inner">
         <div class="brand-block">
           <div class="brand-icon-wrap">
@@ -1639,7 +1999,7 @@
           </div>
           <div class="brand-title-group">
             <h1>YONO SBI</h1>
-            <div class="brand-subtitle">Personal &amp; Retail Internet Banking | Version 1.0 (Build 09.12.26.04.40.PO)</div>
+            <div class="brand-subtitle">Personal &amp; Retail Internet Banking | Version 1.0 (Build 09.12.26.04.55.p)</div>
           </div>
         </div>
 
@@ -1647,13 +2007,10 @@
         <div class="header-account-strip" role="region" aria-label="Primary Account Balance Summary">
           <div class="strip-cell">
             <span class="strip-label">Welcome Customer</span>
-            <div class="strip-balance-row">
-              <span class="strip-value" id="hdr-cust-name">Devesh Kulkarni (CIF: 89412034812)</span>
-              <button type="button" class="icon-btn-inline" id="btn-quick-edit-name" title="Edit Customer Name">Edit</button>
-            </div>
+            <span class="strip-value" id="hdr-cust-name">Devesh Kulkarni (CIF: 89412034812)</span>
           </div>
           <div class="strip-cell">
-            <span class="strip-label">Primary A/C No.</span>
+            <span class="strip-label">Savings A/C No.</span>
             <span class="strip-value" id="hdr-ac-number">XXXXXXXX5045</span>
           </div>
           <div class="strip-cell">
@@ -1675,17 +2032,9 @@
         </div>
       </div>
 
-      <!-- PRIMARY HORIZONTAL NAVIGATION BAR (10 MODULES + SUBMENUS) -->
+      <!-- DESKTOP PRIMARY HORIZONTAL NAVIGATION BAR -->
       <nav class="main-nav-bar" aria-label="Main Banking Navigation">
         <div class="nav-container">
-          <div class="mobile-nav-header">
-            <span class="mobile-current-label" id="mobile-active-title">Menu: Dashboard</span>
-            <button type="button" class="btn btn-sm" id="btn-mobile-menu" aria-expanded="false" aria-controls="primary-nav-list">
-              <svg width="15" height="15" aria-hidden="true"><use href="#ico-menu"></use></svg>
-              Navigation
-            </button>
-          </div>
-
           <ul class="nav-list" id="primary-nav-list" role="menubar">
             <li class="nav-item active" role="none" data-nav="dashboard">
               <button type="button" class="nav-btn" role="menuitem" aria-current="page" data-route="dashboard">
@@ -1701,8 +2050,8 @@
                 <svg width="11" height="11" aria-hidden="true"><use href="#ico-chevron-down"></use></svg>
               </button>
               <ul class="nav-submenu" role="menu" aria-label="Accounts Submenu">
-                <li role="none"><button type="button" class="submenu-btn" role="menuitem" data-route="accounts" data-sub="overview">Account Summary &amp; Details</button></li>
-                <li role="none"><button type="button" class="submenu-btn" role="menuitem" data-route="accounts" data-sub="nominee">Nominee &amp; Branch Information</button></li>
+                <li role="none"><button type="button" class="submenu-btn" role="menuitem" data-route="accounts" data-sub="overview">Savings Account Summary</button></li>
+                <li role="none"><button type="button" class="submenu-btn" role="menuitem" data-route="accounts" data-sub="nominee">Nominee &amp; Branch Details</button></li>
               </ul>
             </li>
 
@@ -1791,12 +2140,26 @@
           </div>
           <div class="utility-meta">
             <span>Branch: <strong>Andheri West (Code: 00412)</strong></span>
-            <span>Last Login: <strong id="util-last-login">09-Dec-2026 16:40:00 IST</strong></span>
+            <span>Last Login: <strong id="util-last-login">09-Dec-2026 16:55:00 IST</strong></span>
             <button type="button" class="icon-btn-inline" id="btn-install-guide">Add to Home Screen</button>
           </div>
         </div>
       </div>
     </header>
+
+    <!-- MOBILE SLIDE-OUT NAVIGATION DRAWER -->
+    <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop" role="dialog" aria-modal="true" aria-label="Mobile Navigation Drawer">
+      <div class="mobile-drawer">
+        <div class="mobile-drawer-hdr">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <img src="https://odishatazanews.com/wp-content/uploads/2023/07/unnamed.png" alt="Yono SBI" style="width:28px; height:28px; border:1px solid #fff;" />
+            <strong style="font-size:14px;">YONO SBI MENU</strong>
+          </div>
+          <button type="button" class="modal-close-btn" id="btn-mobile-drawer-close" aria-label="Close Menu">Close</button>
+        </div>
+        <ul class="mobile-drawer-list" id="mobile-drawer-list"></ul>
+      </div>
+    </div>
 
     <!-- INTERNAL ACCESSIBLE NOTIFICATION REGION (LIVE REGION) -->
     <div id="notification-dock" class="notification-dock" role="region" aria-label="System Notifications" aria-live="polite"></div>
@@ -1804,12 +2167,38 @@
     <!-- MAIN APPLICATION CONTENT AREA (DYNAMIC MODULE VIEWS) -->
     <main id="main-content" class="main-wrapper" tabindex="-1"></main>
 
+    <!-- MOBILE BOTTOM NAVIGATION BAR WITH SCANNER ICON IN BETWEEN -->
+    <nav class="mobile-bottom-bar" aria-label="Mobile Bottom Navigation">
+      <button type="button" class="mob-btm-item active" data-mob-route="dashboard">
+        <svg width="17" height="17" aria-hidden="true"><use href="#ico-dashboard"></use></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="mob-btm-item" data-mob-route="statements">
+        <svg width="17" height="17" aria-hidden="true"><use href="#ico-statements"></use></svg>
+        <span>Statement</span>
+      </button>
+      <div class="mob-btm-scanner-wrap">
+        <button type="button" class="mob-btm-scanner-btn" id="btn-mob-qr-scanner" aria-label="Scan QR Code">
+          <svg width="22" height="22" aria-hidden="true"><use href="#ico-qr"></use></svg>
+        </button>
+        <span class="mob-btm-scanner-label">Scan QR</span>
+      </div>
+      <button type="button" class="mob-btm-item" data-mob-route="transfer">
+        <svg width="17" height="17" aria-hidden="true"><use href="#ico-transfer"></use></svg>
+        <span>Transfer</span>
+      </button>
+      <button type="button" class="mob-btm-item" data-mob-route="profile">
+        <svg width="17" height="17" aria-hidden="true"><use href="#ico-profile"></use></svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+
     <!-- GOVERNMENT PORTAL FOOTER -->
     <footer class="portal-footer">
       <div class="footer-inner">
         <div>
           <strong>Yono SBI — Internet Banking Portal</strong><br />
-          <span>Version 1.0 | Build 09.12.26.04.40.PO | Personal &amp; Retail Banking Services</span>
+          <span>Version 1.0 | Build 09.12.26.04.55.p | Personal &amp; Retail Banking Services</span>
         </div>
         <div class="footer-links">
           <button type="button" data-route="help">Help &amp; FAQ</button>
@@ -1843,9 +2232,9 @@
       'use strict';
 
       /* ======================================================================
-         MODULE 1: APPLICATION CONSTANTS & DEFAULT STATE
+         MODULE 1: APPLICATION CONSTANTS & DEFAULT STATE (SINGLE SAVINGS ACCOUNT)
          ====================================================================== */
-      const STORAGE_KEY = 'yono_sbi_portal_state_v1_091226_0440';
+      const STORAGE_KEY = 'yono_sbi_portal_state_v1_091226_0455';
 
       const DEFAULT_STATE = {
         auth: {
@@ -1870,7 +2259,7 @@
           branchCode: '00412',
           ifsc: 'SBIN0000412',
           kycStatus: 'Verified',
-          lastLogin: '09-Dec-2026 16:40:00 IST'
+          lastLogin: '09-Dec-2026 16:55:00 IST'
         },
         accounts: [
           {
@@ -1891,25 +2280,6 @@
             nomineeRegistered: 'Yes (Smt. Sunita Kulkarni - Spouse)',
             openDate: '14-Aug-2019',
             interestRate: '2.70% p.a.'
-          },
-          {
-            id: 'CUR-8819',
-            maskedNumber: 'XXXXXXXX8819',
-            fullNumber: '391044828819',
-            type: 'Surabhi Current Account',
-            shortType: 'Current A/C',
-            branch: 'Andheri West (00412)',
-            ifsc: 'SBIN0000412',
-            status: 'Active',
-            currency: 'INR',
-            availableBalance: 124500.00,
-            ledgerBalance: 124500.00,
-            lienAmount: 0.00,
-            unclearedAmount: 0.00,
-            modeOfOperation: 'Proprietor / Single',
-            nomineeRegistered: 'Yes (Shri Rohan Kulkarni - Son)',
-            openDate: '22-Jan-2021',
-            interestRate: '0.00% p.a.'
           }
         ],
         beneficiaries: [
@@ -1917,7 +2287,7 @@
           { id: 'BEN-02', name: 'Rajeshwari Enterprises', bank: 'Bank of Baroda', accountMasked: 'XXXXXX3390', ifsc: 'BARB0ANDHER', limit: 500000, status: 'Approved' },
           { id: 'BEN-03', name: 'Vikramaditya Joshi', bank: 'ICICI Bank Ltd', accountMasked: 'XXXXXX9481', ifsc: 'ICIC0000018', limit: 150000, status: 'Approved' },
           { id: 'BEN-04', name: 'Meera Nair', bank: 'HDFC Bank Ltd', accountMasked: 'XXXXXX6024', ifsc: 'HDFC0000143', limit: 100000, status: 'Approved' },
-          { id: 'BEN-05', name: 'Prakash Kulkarni (Self Other)', bank: 'State Bank of India', accountMasked: 'XXXXXX2219', ifsc: 'SBIN0000412', limit: 250000, status: 'Approved' }
+          { id: 'BEN-05', name: 'Prakash Kulkarni', bank: 'State Bank of India', accountMasked: 'XXXXXX2219', ifsc: 'SBIN0000412', limit: 250000, status: 'Approved' }
         ],
         transactions: [
           { id: 'TXN90481201', date: '2026-12-08', accountId: 'SAV-5045', narration: 'NEFT CR-SBIN0001124-ANANYA DESHMUKH-CONSULTANCY', refNo: 'N3422608941201', type: 'Credit', amount: 14500.00, balanceAfter: 51867.38 },
@@ -1927,9 +2297,7 @@
           { id: 'TXN90480954', date: '2026-11-28', accountId: 'SAV-5045', narration: 'SALARY / MONTHLY RETAINER CREDIT-NOV 2026', refNo: 'SAL26112800912', type: 'Credit', amount: 32000.00, balanceAfter: 44647.38 },
           { id: 'TXN90480811', date: '2026-11-22', accountId: 'SAV-5045', narration: 'BILLPAY-INDANE PIPED GAS UTILITY MUMBAI', refNo: 'BP26112219044', type: 'Debit', amount: 945.50, balanceAfter: 12647.38 },
           { id: 'TXN90480730', date: '2026-11-15', accountId: 'SAV-5045', narration: 'ATM WDL-SBI ANDHERI WEST STATION ROAD ATM', refNo: 'ATM26111530918', type: 'Debit', amount: 3000.00, balanceAfter: 13592.88 },
-          { id: 'TXN90480619', date: '2026-11-05', accountId: 'SAV-5045', narration: 'INT.PD:01-08-2026 TO 31-10-2026 QUARTERLY INT', refNo: 'INT26110500412', type: 'Credit', amount: 342.88, balanceAfter: 16592.88 },
-          { id: 'TXN90480501', date: '2026-12-05', accountId: 'CUR-8819', narration: 'RTGS CR-CLIENT INVOICE #INV-2026-114', refNo: 'RTG26120599102', type: 'Credit', amount: 45000.00, balanceAfter: 124500.00 },
-          { id: 'TXN90480412', date: '2026-11-29', accountId: 'CUR-8819', narration: 'NEFT DR-OFFICE STATIONERY & IT SUPPLIES', refNo: 'N3332611294410', type: 'Debit', amount: 11200.00, balanceAfter: 79500.00 }
+          { id: 'TXN90480619', date: '2026-11-05', accountId: 'SAV-5045', narration: 'INT.PD:01-08-2026 TO 31-10-2026 QUARTERLY INT', refNo: 'INT26110500412', type: 'Credit', amount: 342.88, balanceAfter: 16592.88 }
         ],
         deposits: [
           { depositNo: 'FD-398120441', type: 'Term Deposit (e-TDR)', principal: 150000.00, rate: 6.80, tenureMonths: 24, startDate: '2025-06-15', maturityDate: '2027-06-15', maturityAmount: 171564.00, status: 'Active' },
@@ -1966,6 +2334,12 @@
           const parsed = JSON.parse(raw);
           const merged = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
           merged.auth = Object.assign({ pin: '', isAuthenticated: false }, parsed.auth || {});
+          // Ensure only Savings Account exists
+          if (!Array.isArray(merged.accounts) || merged.accounts.length === 0) {
+            merged.accounts = JSON.parse(JSON.stringify(DEFAULT_STATE.accounts));
+          } else {
+            merged.accounts = [merged.accounts[0]];
+          }
           return merged;
         } catch (err) {
           return JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -1987,7 +2361,14 @@
       }
 
       function getPrimaryAccount() {
-        return appState.accounts.find(a => a.id === appState.preferences.defaultAccountId) || appState.accounts[0];
+        return appState.accounts[0];
+      }
+
+      function getCustomerInitials(nameStr) {
+        const parts = String(nameStr || 'DK').trim().split(/\s+/).filter(Boolean);
+        if (parts.length === 0) return 'DK';
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
       }
 
       function formatINR(num) {
@@ -2039,11 +2420,9 @@
         }
 
         inputs.forEach((inp, idx) => {
-          // Keep mobile numeric keypad open cleanly without blur/focus glitches
-          inp.addEventListener('input', (e) => {
+          inp.addEventListener('input', () => {
             const rawDigits = inp.value.replace(/\D/g, '');
             if (rawDigits.length > 1) {
-              // Handle fast typing or paste across boxes seamlessly
               const chars = rawDigits.split('');
               for (let i = 0; i < chars.length && (idx + i) < inputs.length; i++) {
                 inputs[idx + i].value = chars[i];
@@ -2082,7 +2461,6 @@
           });
 
           inp.addEventListener('focus', () => {
-            // Select existing digit on focus without closing soft keyboard
             if (inp.value) {
               try { inp.setSelectionRange(0, 1); } catch (err) {}
             }
@@ -2123,7 +2501,6 @@
         const hasExistingPin = Boolean(appState.auth && appState.auth.pin && appState.auth.pin.length === 6);
 
         if (!hasExistingPin) {
-          // FIRST-TIME LOAD: CREATE CUSTOMER NAME & 6-DIGIT PIN
           headingEl.textContent = 'First-Time Internet Banking Activation';
           bodyEl.innerHTML = `
             <div class="welcome-banner-box">
@@ -2189,7 +2566,6 @@
             }, 250);
           });
         } else {
-          // SUBSEQUENT LOADS: SHOW "WELCOME {CUSTOMERNAME}" AND ASK FOR 6-DIGIT PIN
           headingEl.textContent = 'Login using MPIN';
           bodyEl.innerHTML = `
             <div class="welcome-banner-box">
@@ -2301,7 +2677,7 @@
       }
 
       /* ======================================================================
-         MODULE 4: TOP HEADER SYNCHRONIZATION & EDIT CUSTOMER NAME MODAL
+         MODULE 4: TOP HEADER & MOBILE INITIALS SYNCHRONIZATION
          ====================================================================== */
       function updateHeaderSummary() {
         const primary = getPrimaryAccount();
@@ -2311,6 +2687,7 @@
         const btnToggle = document.getElementById('btn-toggle-top-bal');
         const icoUse = document.getElementById('ico-top-bal-use');
         const lblToggle = document.getElementById('lbl-top-bal-toggle');
+        const mobInitialsBtn = document.getElementById('btn-mob-initials');
 
         if (nameEl) nameEl.textContent = `${appState.customer.name} (CIF: ${appState.customer.cif})`;
         if (acEl) acEl.textContent = primary.maskedNumber;
@@ -2322,49 +2699,10 @@
           icoUse.setAttribute('href', appState.preferences.hideBalance ? '#ico-eye' : '#ico-eye-off');
           lblToggle.textContent = appState.preferences.hideBalance ? 'Show' : 'Hide';
         }
-      }
-
-      function openEditCustomerNameModal() {
-        openModal({
-          title: 'Update Customer Name',
-          bodyHTML: `
-            <div class="form-group">
-              <label class="form-label" for="edit-cust-name-input">Customer Full Name <span class="req-star">*</span></label>
-              <input type="text" id="edit-cust-name-input" class="form-control" value="${escapeHTML(appState.customer.name)}" maxlength="50" />
-              <span class="form-hint">This name will appear across your account header, profile, card details, and login screen.</span>
-              <div class="field-error" id="err-edit-cust-name"></div>
-            </div>
-          `,
-          buttons: [
-            { label: 'Cancel', onClick: () => closeModal() },
-            {
-              label: 'Save Customer Name',
-              primary: true,
-              onClick: (btn) => {
-                const inp = document.getElementById('edit-cust-name-input');
-                const err = document.getElementById('err-edit-cust-name');
-                const newName = inp.value.trim();
-                if (!newName) {
-                  err.textContent = 'Customer name cannot be empty.';
-                  return;
-                }
-                executeWithButtonLoader(btn, () => {
-                  appState.customer.name = newName;
-                  appState.cards[0].holderName = newName.toUpperCase();
-                  saveState();
-                  updateHeaderSummary();
-                  closeModal();
-                  showNotification('success', 'Customer Name Updated', `Customer name updated to "${newName}".`);
-                  renderCurrentRoute();
-                }, 220);
-              }
-            }
-          ]
-        });
-        setTimeout(() => {
-          const inp = document.getElementById('edit-cust-name-input');
-          if (inp) { inp.focus(); inp.select(); }
-        }, 20);
+        if (mobInitialsBtn) {
+          mobInitialsBtn.textContent = getCustomerInitials(appState.customer.name);
+          mobInitialsBtn.title = `${appState.customer.name} — Open Profile`;
+        }
       }
 
       /* ======================================================================
@@ -2521,6 +2859,7 @@
       }
 
       function createGovernmentDropdown(containerEl, config) {
+        if (!containerEl) return null;
         const {
           id,
           label,
@@ -2777,7 +3116,7 @@
          MODULE 9: LEDGER & TRANSACTION ENGINE (UPDATES BALANCE + STATEMENT)
          ====================================================================== */
       function recordTransaction({ accountId, type, amount, narration, category = 'Transfer' }) {
-        const acct = appState.accounts.find(a => a.id === accountId) || getPrimaryAccount();
+        const acct = getPrimaryAccount();
         const numericAmt = Math.round(Number(amount) * 100) / 100;
         if (isNaN(numericAmt) || numericAmt <= 0) {
           return { ok: false, error: 'Transaction amount must be greater than INR 0.00.' };
@@ -2819,186 +3158,324 @@
          MODULE 10: VIEW RENDERERS FOR ALL 10 BANKING PORTAL MODULES
          ====================================================================== */
 
-      /* --- 10A. DASHBOARD MODULE --- */
+      /* --- 10A. DASHBOARD MODULE (DESKTOP + MOBILE APP REFERENCE VIEW) --- */
       function renderDashboard(container) {
         const primary = getPrimaryAccount();
         const recentTxns = appState.transactions.filter(t => t.accountId === primary.id).slice(0, 6);
+        const formattedBal = appState.preferences.hideBalance ? 'INR XX,XXX.XX' : formatINR(primary.availableBalance);
 
         container.innerHTML = `
-          <div class="grid-2">
-            <!-- Customer Information Panel -->
-            <section class="portal-panel" aria-labelledby="dash-cust-heading">
-              <div class="panel-header navy">
-                <h2 class="panel-title" id="dash-cust-heading">
-                  <svg width="15" height="15" aria-hidden="true"><use href="#ico-profile"></use></svg>
-                  Customer Information
-                </h2>
-                <button type="button" class="btn btn-sm" id="dash-edit-name-btn">Edit Customer Name</button>
+          <!-- MOBILE APP DASHBOARD VIEW (MATCHING REFERENCE LAYOUT) -->
+          <div class="mobile-dashboard-view">
+            <!-- Big Savings Account Box: Savings Account, Masked A/C No., A/C Balance, Show Statement & Make Transaction -->
+            <section class="mob-savings-card" aria-label="Savings Account Summary">
+              <div class="mob-savings-top">
+                <span class="mob-savings-title">SAVINGS ACCOUNT</span>
+                <button type="button" class="icon-btn-inline" id="mob-toggle-bal-btn" aria-pressed="${appState.preferences.hideBalance}">
+                  <svg width="13" height="13" aria-hidden="true"><use href="${appState.preferences.hideBalance ? '#ico-eye' : '#ico-eye-off'}"></use></svg>
+                  <span>${appState.preferences.hideBalance ? 'Show' : 'Hide'}</span>
+                </button>
               </div>
-              <div class="panel-body">
-                <table class="kv-table">
-                  <tbody>
-                    <tr><th>Customer Name</th><td><strong>${escapeHTML(appState.customer.name)}</strong></td></tr>
-                    <tr><th>Customer ID (CIF)</th><td>${escapeHTML(appState.customer.cif)}</td></tr>
-                    <tr><th>Primary Account Number</th><td><strong>${escapeHTML(primary.maskedNumber)}</strong> (${escapeHTML(primary.shortType)})</td></tr>
-                    <tr><th>Home Branch &amp; IFSC</th><td>${escapeHTML(appState.customer.homeBranch)} | <strong>${escapeHTML(appState.customer.ifsc)}</strong></td></tr>
-                    <tr><th>Account Status</th><td><span class="status-pill status-active">${escapeHTML(primary.status)}</span></td></tr>
-                    <tr><th>Last Login</th><td>${escapeHTML(appState.customer.lastLogin)}</td></tr>
-                  </tbody>
-                </table>
+
+              <div class="mob-ac-num">A/C No: ${escapeHTML(primary.maskedNumber)}</div>
+
+              <div class="mob-bal-label">A/C Balance</div>
+              <div class="mob-bal-row">
+                <span class="mob-bal-val">${formattedBal}</span>
+              </div>
+
+              <div class="mob-stmt-action-strip">
+                <button type="button" class="mob-stmt-link-btn" id="mob-show-statement-btn">Show Statement &amp; Transactions &gt;</button>
+                <button type="button" class="btn btn-sm" id="mob-make-txn-btn">+ Make Transaction</button>
               </div>
             </section>
 
-            <!-- Account Summary & Balance Panel -->
-            <section class="portal-panel" aria-labelledby="dash-acct-heading">
-              <div class="panel-header navy">
-                <h2 class="panel-title" id="dash-acct-heading">
-                  <svg width="15" height="15" aria-hidden="true"><use href="#ico-accounts"></use></svg>
-                  Account Summary
-                </h2>
-                <button type="button" class="btn btn-sm" id="dash-add-entry-btn">+ Add Transaction</button>
+            <!-- 3 Icons Per Line Grid: Pay Mobile, Mobile Recharge, Electric Bill, Insurance, Mutual Funds, Offers -->
+            <section class="portal-panel" aria-label="Banking Services Grid">
+              <div class="panel-header">
+                <h2 class="panel-title">Payments, Bills &amp; Financial Services</h2>
               </div>
-              <div class="panel-body">
-                <table class="kv-table">
-                  <tbody>
-                    <tr>
-                      <th>Available Balance</th>
-                      <td><strong style="font-size:14.5px; color:#1e4287;">${appState.preferences.hideBalance ? 'INR XX,XXX.XX' : formatINR(primary.availableBalance)}</strong></td>
-                    </tr>
-                    <tr>
-                      <th>Ledger / Book Balance</th>
-                      <td>${appState.preferences.hideBalance ? 'INR XX,XXX.XX' : formatINR(primary.ledgerBalance)}</td>
-                    </tr>
-                    <tr>
-                      <th>Account Type</th>
-                      <td>${escapeHTML(primary.type)}</td>
-                    </tr>
-                    <tr>
-                      <th>Secondary Account (${escapeHTML(appState.accounts[1].maskedNumber)})</th>
-                      <td>${appState.preferences.hideBalance ? 'INR XX,XXX.XX' : formatINR(appState.accounts[1].availableBalance)} (${escapeHTML(appState.accounts[1].shortType)})</td>
-                    </tr>
-                    <tr>
-                      <th>Active Term / Recurring Deposits</th>
-                      <td>${appState.deposits.length} Deposit Accounts (${formatINR(appState.deposits.reduce((s, d) => s + d.principal, 0))} Principal)</td>
-                    </tr>
-                    <tr>
-                      <th>Mode of Operation</th>
-                      <td>${escapeHTML(primary.modeOfOperation)} | Nominee: Registered</td>
-                    </tr>
-                  </tbody>
-                </table>
+              <div class="mob-services-grid-3">
+                <button type="button" class="mob-grid-tile" data-mob-tile="pay-mobile">
+                  <span class="mob-tile-icon-box"><svg width="18" height="18" aria-hidden="true"><use href="#ico-mobile"></use></svg></span>
+                  <span>Pay Mobile</span>
+                </button>
+                <button type="button" class="mob-grid-tile" data-mob-tile="mobile-recharge">
+                  <span class="mob-tile-icon-box"><svg width="18" height="18" aria-hidden="true"><use href="#ico-payments"></use></svg></span>
+                  <span>Mobile Recharge</span>
+                </button>
+                <button type="button" class="mob-grid-tile" data-mob-tile="electric-bill">
+                  <span class="mob-tile-icon-box"><svg width="18" height="18" aria-hidden="true"><use href="#ico-bolt"></use></svg></span>
+                  <span>Electric Bill</span>
+                </button>
+                <button type="button" class="mob-grid-tile" data-mob-tile="insurance">
+                  <span class="mob-tile-icon-box"><svg width="18" height="18" aria-hidden="true"><use href="#ico-shield"></use></svg></span>
+                  <span>Insurance</span>
+                </button>
+                <button type="button" class="mob-grid-tile" data-mob-tile="mutual-funds">
+                  <span class="mob-tile-icon-box"><svg width="18" height="18" aria-hidden="true"><use href="#ico-chart"></use></svg></span>
+                  <span>Mutual Funds</span>
+                </button>
+                <button type="button" class="mob-grid-tile" data-mob-tile="offers">
+                  <span class="mob-tile-icon-box"><svg width="18" height="18" aria-hidden="true"><use href="#ico-tag"></use></svg></span>
+                  <span>Offers</span>
+                </button>
               </div>
             </section>
           </div>
 
-          <!-- Recent Transactions & Activity Table -->
-          <section class="portal-panel" aria-labelledby="dash-recent-heading">
-            <div class="panel-header">
-              <h2 class="panel-title" id="dash-recent-heading">
-                <svg width="15" height="15" aria-hidden="true"><use href="#ico-statements"></use></svg>
-                Recent Transactions (${escapeHTML(primary.maskedNumber)})
-              </h2>
-              <button type="button" class="btn btn-sm btn-primary" data-nav-jump="statements">View Full Statement</button>
-            </div>
-            <div class="panel-body" style="padding:0;">
-              <div class="table-responsive" style="border:none;">
-                <table class="gov-table">
-                  <thead>
-                    <tr>
-                      <th>Date</th>
-                      <th>Transaction ID</th>
-                      <th>Narration / Particulars</th>
-                      <th>Ref / Chq No.</th>
-                      <th>Type</th>
-                      <th class="num-col">Amount (INR)</th>
-                      <th class="num-col">Balance (INR)</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${recentTxns.map(t => `
+          <!-- DESKTOP PORTAL DASHBOARD VIEW (LOCKED & PRESERVED, NO EDIT BUTTON ON DASHBOARD, ONLY SAVINGS A/C) -->
+          <div class="desktop-dashboard-view">
+            <div class="grid-2">
+              <!-- Customer Information Panel -->
+              <section class="portal-panel" aria-labelledby="dash-cust-heading">
+                <div class="panel-header navy">
+                  <h2 class="panel-title" id="dash-cust-heading">
+                    <svg width="15" height="15" aria-hidden="true"><use href="#ico-profile"></use></svg>
+                    Customer Information
+                  </h2>
+                  <span style="font-size:11px;">CIF Verified</span>
+                </div>
+                <div class="panel-body">
+                  <table class="kv-table">
+                    <tbody>
+                      <tr><th>Customer Name</th><td><strong>${escapeHTML(appState.customer.name)}</strong></td></tr>
+                      <tr><th>Customer ID (CIF)</th><td>${escapeHTML(appState.customer.cif)}</td></tr>
+                      <tr><th>Savings Account Number</th><td><strong>${escapeHTML(primary.maskedNumber)}</strong> (${escapeHTML(primary.shortType)})</td></tr>
+                      <tr><th>Home Branch &amp; IFSC</th><td>${escapeHTML(appState.customer.homeBranch)} | <strong>${escapeHTML(appState.customer.ifsc)}</strong></td></tr>
+                      <tr><th>Account Status</th><td><span class="status-pill status-active">${escapeHTML(primary.status)}</span></td></tr>
+                      <tr><th>Last Login</th><td>${escapeHTML(appState.customer.lastLogin)}</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <!-- Account Summary & Balance Panel -->
+              <section class="portal-panel" aria-labelledby="dash-acct-heading">
+                <div class="panel-header navy">
+                  <h2 class="panel-title" id="dash-acct-heading">
+                    <svg width="15" height="15" aria-hidden="true"><use href="#ico-accounts"></use></svg>
+                    Savings Account Summary
+                  </h2>
+                  <button type="button" class="btn btn-sm" id="dash-add-entry-btn">+ Add Transaction</button>
+                </div>
+                <div class="panel-body">
+                  <table class="kv-table">
+                    <tbody>
                       <tr>
-                        <td style="white-space:nowrap;">${formatDateDisplay(t.date)}</td>
-                        <td style="white-space:nowrap;">${escapeHTML(t.id)}</td>
-                        <td>${escapeHTML(t.narration)}</td>
-                        <td style="white-space:nowrap;">${escapeHTML(t.refNo)}</td>
-                        <td><span class="status-pill ${t.type === 'Credit' ? 'status-active' : 'status-pending'}">${escapeHTML(t.type)}</span></td>
-                        <td class="num-col ${t.type === 'Credit' ? 'amt-cr' : 'amt-dr'}">${t.type === 'Credit' ? '+' : '-'}${t.amount.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
-                        <td class="num-col">${appState.preferences.hideBalance ? 'XX,XXX.XX' : t.balanceAfter.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
+                        <th>Available Balance</th>
+                        <td><strong style="font-size:14.5px; color:#1e4287;">${formattedBal}</strong></td>
                       </tr>
-                    `).join('')}
-                  </tbody>
-                </table>
-              </div>
+                      <tr>
+                        <th>Ledger / Book Balance</th>
+                        <td>${appState.preferences.hideBalance ? 'INR XX,XXX.XX' : formatINR(primary.ledgerBalance)}</td>
+                      </tr>
+                      <tr>
+                        <th>Account Type</th>
+                        <td>${escapeHTML(primary.type)}</td>
+                      </tr>
+                      <tr>
+                        <th>Interest Rate</th>
+                        <td>${escapeHTML(primary.interestRate)}</td>
+                      </tr>
+                      <tr>
+                        <th>Active Term / Recurring Deposits</th>
+                        <td>${appState.deposits.length} Deposit Accounts (${formatINR(appState.deposits.reduce((s, d) => s + d.principal, 0))} Principal)</td>
+                      </tr>
+                      <tr>
+                        <th>Mode of Operation</th>
+                        <td>${escapeHTML(primary.modeOfOperation)} | Nominee: Registered</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
             </div>
-          </section>
 
-          <!-- Service Announcements & Important Notices -->
-          <div class="grid-2">
-            <section class="portal-panel" aria-labelledby="dash-announce-heading">
+            <!-- Recent Transactions & Activity Table -->
+            <section class="portal-panel" aria-labelledby="dash-recent-heading">
               <div class="panel-header">
-                <h2 class="panel-title" id="dash-announce-heading">
-                  <svg width="15" height="15" aria-hidden="true"><use href="#ico-info"></use></svg>
-                  Service Announcements
+                <h2 class="panel-title" id="dash-recent-heading">
+                  <svg width="15" height="15" aria-hidden="true"><use href="#ico-statements"></use></svg>
+                  Recent Transactions (${escapeHTML(primary.maskedNumber)})
                 </h2>
+                <button type="button" class="btn btn-sm btn-primary" data-nav-jump="statements">View Full Statement</button>
               </div>
-              <ul class="notice-list">
-                <li>
-                  <span class="notice-tag">TIMINGS</span>
-                  <span><strong>NEFT / RTGS / IMPS Services:</strong> Inter-bank electronic fund transfer settlement cycles operate 24x7x365 as per RBI guidelines.</span>
-                </li>
-                <li>
-                  <span class="notice-tag">STATEMENT</span>
-                  <span><strong>Real-Time Ledger Updates:</strong> All fund transfers, utility payments, and ledger entries immediately reflect in your A/C Balance and Account Statement.</span>
-                </li>
-                <li>
-                  <span class="notice-tag">ACCESSIBILITY</span>
-                  <span><strong>Keyboard Operability:</strong> All portal menus, searchable dropdowns, forms, and dialog windows support full keyboard navigation.</span>
-                </li>
-              </ul>
+              <div class="panel-body" style="padding:0;">
+                <div class="table-responsive" style="border:none;">
+                  <table class="gov-table">
+                    <thead>
+                      <tr>
+                        <th>Date</th>
+                        <th>Transaction ID</th>
+                        <th>Narration / Particulars</th>
+                        <th>Ref / Chq No.</th>
+                        <th>Type</th>
+                        <th class="num-col">Amount (INR)</th>
+                        <th class="num-col">Balance (INR)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${recentTxns.map(t => `
+                        <tr>
+                          <td style="white-space:nowrap;">${formatDateDisplay(t.date)}</td>
+                          <td style="white-space:nowrap;">${escapeHTML(t.id)}</td>
+                          <td>${escapeHTML(t.narration)}</td>
+                          <td style="white-space:nowrap;">${escapeHTML(t.refNo)}</td>
+                          <td><span class="status-pill ${t.type === 'Credit' ? 'status-active' : 'status-pending'}">${escapeHTML(t.type)}</span></td>
+                          <td class="num-col ${t.type === 'Credit' ? 'amt-cr' : 'amt-dr'}">${t.type === 'Credit' ? '+' : '-'}${t.amount.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
+                          <td class="num-col">${appState.preferences.hideBalance ? 'XX,XXX.XX' : t.balanceAfter.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             </section>
 
-            <section class="portal-panel" aria-labelledby="dash-notices-heading">
-              <div class="panel-header">
-                <h2 class="panel-title" id="dash-notices-heading">
-                  <svg width="15" height="15" aria-hidden="true"><use href="#ico-warn"></use></svg>
-                  Important Security Advisories
-                </h2>
-              </div>
-              <ul class="notice-list">
-                <li>
-                  <span class="notice-tag important">ADVISORY</span>
-                  <span><strong>Confidentiality Notice:</strong> State Bank of India never asks for confidential MPINs, passwords, card PINs, or OTPs over phone calls, SMS, or email links.</span>
-                </li>
-                <li>
-                  <span class="notice-tag important">SESSION</span>
-                  <span><strong>Session Security:</strong> Always click the Logout button in the top header bar after completing your banking transactions.</span>
-                </li>
-                <li>
-                  <span class="notice-tag">KYC</span>
-                  <span><strong>Periodic KYC Compliance:</strong> Customer KYC status is current. Review communication preferences under the Profile section.</span>
-                </li>
-              </ul>
-            </section>
+            <!-- Service Announcements & Important Notices -->
+            <div class="grid-2">
+              <section class="portal-panel" aria-labelledby="dash-announce-heading">
+                <div class="panel-header">
+                  <h2 class="panel-title" id="dash-announce-heading">
+                    <svg width="15" height="15" aria-hidden="true"><use href="#ico-info"></use></svg>
+                    Service Announcements
+                  </h2>
+                </div>
+                <ul class="notice-list">
+                  <li>
+                    <span class="notice-tag">TIMINGS</span>
+                    <span><strong>NEFT / RTGS / IMPS Services:</strong> Inter-bank electronic fund transfer settlement cycles operate 24x7x365 as per RBI guidelines.</span>
+                  </li>
+                  <li>
+                    <span class="notice-tag">STATEMENT</span>
+                    <span><strong>Real-Time Ledger Updates:</strong> All fund transfers, utility payments, and ledger entries immediately reflect in your A/C Balance and Account Statement.</span>
+                  </li>
+                  <li>
+                    <span class="notice-tag">ACCESSIBILITY</span>
+                    <span><strong>Keyboard Operability:</strong> All portal menus, searchable dropdowns, forms, and dialog windows support full keyboard navigation.</span>
+                  </li>
+                </ul>
+              </section>
+
+              <section class="portal-panel" aria-labelledby="dash-notices-heading">
+                <div class="panel-header">
+                  <h2 class="panel-title" id="dash-notices-heading">
+                    <svg width="15" height="15" aria-hidden="true"><use href="#ico-warn"></use></svg>
+                    Important Security Advisories
+                  </h2>
+                </div>
+                <ul class="notice-list">
+                  <li>
+                    <span class="notice-tag important">ADVISORY</span>
+                    <span><strong>Confidentiality Notice:</strong> State Bank of India never asks for confidential MPINs, passwords, card PINs, or OTPs over phone calls, SMS, or email links.</span>
+                  </li>
+                  <li>
+                    <span class="notice-tag important">SESSION</span>
+                    <span><strong>Session Security:</strong> Always click the Logout button after completing your banking transactions.</span>
+                  </li>
+                  <li>
+                    <span class="notice-tag">KYC</span>
+                    <span><strong>Periodic KYC Compliance:</strong> Customer KYC status is current. Update customer name or preferences under the Profile section.</span>
+                  </li>
+                </ul>
+              </section>
+            </div>
           </div>
         `;
 
-        container.querySelector('[data-nav-jump="statements"]').addEventListener('click', () => navigateTo('statements'));
-        container.querySelector('#dash-add-entry-btn').addEventListener('click', openCustomLedgerEntryModal);
-        container.querySelector('#dash-edit-name-btn').addEventListener('click', openEditCustomerNameModal);
+        // Desktop listeners
+        const stmtJumpBtn = container.querySelector('[data-nav-jump="statements"]');
+        if (stmtJumpBtn) stmtJumpBtn.addEventListener('click', () => navigateTo('statements'));
+
+        const addEntryBtn = container.querySelector('#dash-add-entry-btn');
+        if (addEntryBtn) addEntryBtn.addEventListener('click', openCustomLedgerEntryModal);
+
+        // Mobile dashboard listeners
+        const mobBalToggle = container.querySelector('#mob-toggle-bal-btn');
+        if (mobBalToggle) {
+          mobBalToggle.addEventListener('click', () => {
+            appState.preferences.hideBalance = !appState.preferences.hideBalance;
+            saveState();
+            updateHeaderSummary();
+            renderCurrentRoute();
+          });
+        }
+
+        const mobStmtBtn = container.querySelector('#mob-show-statement-btn');
+        if (mobStmtBtn) mobStmtBtn.addEventListener('click', () => navigateTo('statements'));
+
+        const mobMakeTxnBtn = container.querySelector('#mob-make-txn-btn');
+        if (mobMakeTxnBtn) mobMakeTxnBtn.addEventListener('click', openCustomLedgerEntryModal);
+
+        container.querySelectorAll('[data-mob-tile]').forEach(tile => {
+          tile.addEventListener('click', () => {
+            const action = tile.dataset.mobTile;
+            if (action === 'pay-mobile') {
+              navigateTo('transfer', 'initiate');
+            } else if (action === 'mobile-recharge') {
+              navigateTo('payments', 'Mobile Prepaid / Postpaid Recharge');
+            } else if (action === 'electric-bill') {
+              navigateTo('payments', 'Electricity Bill (MSEDCL / Adani)');
+            } else if (action === 'insurance') {
+              openModal({
+                title: 'SBI Life & General Insurance Services',
+                bodyHTML: `
+                  <table class="kv-table">
+                    <tbody>
+                      <tr><th>Linked Savings A/C</th><td>${escapeHTML(primary.maskedNumber)}</td></tr>
+                      <tr><th>PMJJBY / PMSBY Status</th><td><span class="status-pill status-active">Eligible</span></td></tr>
+                      <tr><th>SBI Life eShield Term Cover</th><td>Available via YONO Insurance Portal</td></tr>
+                      <tr><th>SBI General Health &amp; Motor</th><td>Instant Policy Renewal Supported</td></tr>
+                    </tbody>
+                  </table>
+                `,
+                buttons: [{ label: 'Close', primary: true, onClick: () => closeModal() }]
+              });
+            } else if (action === 'mutual-funds') {
+              openModal({
+                title: 'SBI Mutual Fund — Direct Investment Desk',
+                bodyHTML: `
+                  <table class="kv-table">
+                    <tbody>
+                      <tr><th>KYC Status</th><td><span class="status-pill status-active">${escapeHTML(appState.customer.kycStatus)}</span></td></tr>
+                      <tr><th>SBI Bluechip Fund (Direct Growth)</th><td>NAV: INR 94.18 | Min SIP: INR 500</td></tr>
+                      <tr><th>SBI Nifty Index Fund</th><td>NAV: INR 218.45 | Min SIP: INR 500</td></tr>
+                      <tr><th>Debit Mandate Account</th><td>${escapeHTML(primary.maskedNumber)}</td></tr>
+                    </tbody>
+                  </table>
+                `,
+                buttons: [{ label: 'Close', primary: true, onClick: () => closeModal() }]
+              });
+            } else if (action === 'offers') {
+              openModal({
+                title: 'YONO SBI Customer Offers',
+                bodyHTML: `
+                  <ul class="notice-list">
+                    <li><span class="notice-tag">DEBIT CARD</span><span><strong>10% Instant Discount</strong> on select utility and online merchant transactions using SBI Debit Card (${escapeHTML(appState.cards[0].maskedNumber)}).</span></li>
+                    <li><span class="notice-tag">DEPOSITS</span><span><strong>6.80% p.a.</strong> interest rate on 2-Year e-Term Deposits opened online.</span></li>
+                  </ul>
+                `,
+                buttons: [{ label: 'Close', primary: true, onClick: () => closeModal() }]
+              });
+            }
+          });
+        });
       }
 
       /* Custom Modal allowing user to add any Credit/Debit transaction that reflects in Balance & Statement */
       function openCustomLedgerEntryModal() {
+        const primary = getPrimaryAccount();
         openModal({
-          title: 'Add Ledger Transaction',
+          title: 'Add Transaction',
           bodyHTML: `
             <p style="margin-top:0; font-size:12.5px; color:#4a5568;">
-              Record a Credit or Debit transaction. This entry immediately appears in your Statement and updates the A/C Balance shown at the top of the portal.
+              Record a Credit or Debit transaction for Savings Account <strong>${escapeHTML(primary.maskedNumber)}</strong>. This entry immediately appears in your Statement and updates the A/C Balance.
             </p>
             <div class="form-grid">
               <div class="form-group">
-                <label class="form-label" for="mod-txn-acct">Target Account <span class="req-star">*</span></label>
-                <div id="mod-txn-acct-dd"></div>
+                <label class="form-label">Account</label>
+                <input type="text" class="form-control" value="${escapeHTML(primary.maskedNumber)} (${escapeHTML(primary.shortType)})" disabled />
               </div>
               <div class="form-group">
                 <label class="form-label">Entry Type <span class="req-star">*</span></label>
@@ -3030,7 +3507,6 @@
                 const errAmt = document.getElementById('err-mod-txn-amt');
                 const errNar = document.getElementById('err-mod-txn-narration');
                 const typeVal = document.querySelector('input[name="mod_txn_type"]:checked').value;
-                const acctId = acctDd.getValue();
 
                 errAmt.textContent = '';
                 errNar.textContent = '';
@@ -3049,7 +3525,7 @@
 
                 executeWithButtonLoader(btn, () => {
                   const res = recordTransaction({
-                    accountId: acctId,
+                    accountId: primary.id,
                     type: typeVal,
                     amount: amtVal,
                     narration: narInput.value.trim(),
@@ -3071,29 +3547,17 @@
             }
           ]
         });
-
-        const acctDd = createGovernmentDropdown(document.getElementById('mod-txn-acct-dd'), {
-          id: 'mod-acct',
-          label: 'Target Account',
-          searchable: false,
-          allowClear: false,
-          value: getPrimaryAccount().id,
-          options: appState.accounts.map(a => ({
-            value: a.id,
-            label: `${a.maskedNumber} (${a.shortType})`,
-            meta: formatINR(a.availableBalance)
-          }))
-        });
       }
 
-      /* --- 10B. ACCOUNTS MODULE --- */
+      /* --- 10B. ACCOUNTS MODULE (ONLY SAVINGS ACCOUNT) --- */
       function renderAccounts(container) {
+        const a = getPrimaryAccount();
         container.innerHTML = `
           <section class="portal-panel" aria-labelledby="acct-overview-heading">
             <div class="panel-header navy">
               <h2 class="panel-title" id="acct-overview-heading">
                 <svg width="15" height="15" aria-hidden="true"><use href="#ico-accounts"></use></svg>
-                Transaction Accounts Overview
+                Savings Account Overview
               </h2>
               <button type="button" class="btn btn-sm" id="acct-add-txn-btn">+ Add Transaction</button>
             </div>
@@ -3111,80 +3575,47 @@
                     </tr>
                   </thead>
                   <tbody>
-                    ${appState.accounts.map(a => `
-                      <tr>
-                        <td><strong>${escapeHTML(a.maskedNumber)}</strong></td>
-                        <td>${escapeHTML(a.type)}</td>
-                        <td>${escapeHTML(a.branch)} | ${escapeHTML(a.ifsc)}</td>
-                        <td><span class="status-pill status-active">${escapeHTML(a.status)}</span></td>
-                        <td class="num-col"><strong>${appState.preferences.hideBalance ? 'INR XX,XXX.XX' : formatINR(a.availableBalance)}</strong></td>
-                        <td>
-                          <button type="button" class="btn btn-sm btn-view-acct-detail" data-acct-id="${escapeHTML(a.id)}">View Details</button>
-                        </td>
-                      </tr>
-                    `).join('')}
+                    <tr>
+                      <td><strong>${escapeHTML(a.maskedNumber)}</strong></td>
+                      <td>${escapeHTML(a.type)}</td>
+                      <td>${escapeHTML(a.branch)} | ${escapeHTML(a.ifsc)}</td>
+                      <td><span class="status-pill status-active">${escapeHTML(a.status)}</span></td>
+                      <td class="num-col"><strong>${appState.preferences.hideBalance ? 'INR XX,XXX.XX' : formatINR(a.availableBalance)}</strong></td>
+                      <td>
+                        <button type="button" class="btn btn-sm" id="btn-acct-go-stmt">View Statement</button>
+                      </td>
+                    </tr>
                   </tbody>
                 </table>
               </div>
             </div>
           </section>
 
-          <div class="grid-2">
-            ${appState.accounts.map(a => `
-              <section class="portal-panel" aria-labelledby="panel-${a.id}">
-                <div class="panel-header">
-                  <h3 class="panel-title" id="panel-${a.id}">${escapeHTML(a.type)} — ${escapeHTML(a.maskedNumber)}</h3>
-                  <span class="status-pill status-active">${escapeHTML(a.status)}</span>
-                </div>
-                <div class="panel-body">
-                  <table class="kv-table">
-                    <tbody>
-                      <tr><th>Account Holder Name</th><td>${escapeHTML(appState.customer.name)}</td></tr>
-                      <tr><th>Masked Account Number</th><td><strong>${escapeHTML(a.maskedNumber)}</strong></td></tr>
-                      <tr><th>Branch Name &amp; Code</th><td>${escapeHTML(a.branch)}</td></tr>
-                      <tr><th>IFS Code (IFSC)</th><td>${escapeHTML(a.ifsc)}</td></tr>
-                      <tr><th>Available Balance</th><td><strong>${appState.preferences.hideBalance ? 'INR XX,XXX.XX' : formatINR(a.availableBalance)}</strong></td></tr>
-                      <tr><th>Uncleared / Lien Amount</th><td>${formatINR(a.unclearedAmount)} / ${formatINR(a.lienAmount)}</td></tr>
-                      <tr><th>Interest Rate</th><td>${escapeHTML(a.interestRate)}</td></tr>
-                      <tr><th>Account Open Date</th><td>${escapeHTML(a.openDate)}</td></tr>
-                      <tr><th>Nominee Information</th><td>${escapeHTML(a.nomineeRegistered)}</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-              </section>
-            `).join('')}
-          </div>
+          <section class="portal-panel" aria-labelledby="panel-${a.id}">
+            <div class="panel-header">
+              <h3 class="panel-title" id="panel-${a.id}">${escapeHTML(a.type)} — ${escapeHTML(a.maskedNumber)}</h3>
+              <span class="status-pill status-active">${escapeHTML(a.status)}</span>
+            </div>
+            <div class="panel-body">
+              <table class="kv-table">
+                <tbody>
+                  <tr><th>Account Holder Name</th><td>${escapeHTML(appState.customer.name)}</td></tr>
+                  <tr><th>Masked Account Number</th><td><strong>${escapeHTML(a.maskedNumber)}</strong></td></tr>
+                  <tr><th>Branch Name &amp; Code</th><td>${escapeHTML(a.branch)}</td></tr>
+                  <tr><th>IFS Code (IFSC)</th><td>${escapeHTML(a.ifsc)}</td></tr>
+                  <tr><th>Available Balance</th><td><strong>${appState.preferences.hideBalance ? 'INR XX,XXX.XX' : formatINR(a.availableBalance)}</strong></td></tr>
+                  <tr><th>Uncleared / Lien Amount</th><td>${formatINR(a.unclearedAmount)} / ${formatINR(a.lienAmount)}</td></tr>
+                  <tr><th>Interest Rate</th><td>${escapeHTML(a.interestRate)}</td></tr>
+                  <tr><th>Account Open Date</th><td>${escapeHTML(a.openDate)}</td></tr>
+                  <tr><th>Nominee Information</th><td>${escapeHTML(a.nomineeRegistered)}</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
         `;
 
         container.querySelector('#acct-add-txn-btn').addEventListener('click', openCustomLedgerEntryModal);
-        container.querySelectorAll('.btn-view-acct-detail').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const acct = appState.accounts.find(x => x.id === btn.dataset.acctId);
-            if (!acct) return;
-            openModal({
-              title: `Account Particulars — ${acct.maskedNumber}`,
-              bodyHTML: `
-                <table class="kv-table">
-                  <tbody>
-                    <tr><th>Account Holder</th><td>${escapeHTML(appState.customer.name)}</td></tr>
-                    <tr><th>Account Type</th><td>${escapeHTML(acct.type)}</td></tr>
-                    <tr><th>Account Number (Masked)</th><td>${escapeHTML(acct.maskedNumber)}</td></tr>
-                    <tr><th>Customer CIF</th><td>${escapeHTML(appState.customer.cif)}</td></tr>
-                    <tr><th>Home Branch</th><td>${escapeHTML(acct.branch)}</td></tr>
-                    <tr><th>IFSC Code</th><td>${escapeHTML(acct.ifsc)}</td></tr>
-                    <tr><th>Available Balance</th><td><strong>${formatINR(acct.availableBalance)}</strong></td></tr>
-                    <tr><th>Mode of Operation</th><td>${escapeHTML(acct.modeOfOperation)}</td></tr>
-                    <tr><th>Registered Nominee</th><td>${escapeHTML(acct.nomineeRegistered)}</td></tr>
-                  </tbody>
-                </table>
-              `,
-              buttons: [
-                { label: 'View Statement', primary: true, onClick: () => { closeModal(); navigateTo('statements'); } },
-                { label: 'Close', onClick: () => closeModal() }
-              ]
-            });
-          });
-        });
+        container.querySelector('#btn-acct-go-stmt').addEventListener('click', () => navigateTo('statements'));
       }
 
       /* --- 10C. FUND TRANSFER MODULE --- */
@@ -3215,6 +3646,7 @@
       }
 
       function renderTransferForm(host) {
+        const primary = getPrimaryAccount();
         host.innerHTML = `
           <section class="portal-panel" aria-labelledby="ft-form-heading">
             <div class="panel-header navy">
@@ -3222,7 +3654,7 @@
                 <svg width="15" height="15" aria-hidden="true"><use href="#ico-transfer"></use></svg>
                 Electronic Fund Transfer
               </h2>
-              <span style="font-size:11px;">NEFT / IMPS / Own Account</span>
+              <span style="font-size:11px;">NEFT / IMPS / Mobile Transfer</span>
             </div>
             <div class="panel-body">
               <form id="fund-transfer-form" novalidate>
@@ -3230,20 +3662,19 @@
                   <div class="form-group full-width">
                     <label class="form-label">Transfer Category <span class="req-star">*</span></label>
                     <div class="radio-group">
-                      <label class="choice-label"><input type="radio" name="ft_mode" value="own" checked /> Own Account Transfer</label>
-                      <label class="choice-label"><input type="radio" name="ft_mode" value="within" /> Within SBI Beneficiary</label>
+                      <label class="choice-label"><input type="radio" name="ft_mode" value="within" checked /> Within SBI Beneficiary / Mobile</label>
                       <label class="choice-label"><input type="radio" name="ft_mode" value="other" /> Other Bank NEFT / IMPS</label>
                     </div>
                   </div>
 
                   <div class="form-group">
-                    <label class="form-label" id="lbl-ft-from">Debit From Account <span class="req-star">*</span></label>
+                    <label class="form-label" id="lbl-ft-from">Debit From Savings Account <span class="req-star">*</span></label>
                     <div id="dd-ft-from"></div>
                     <div class="field-error" id="err-ft-from"></div>
                   </div>
 
                   <div class="form-group">
-                    <label class="form-label" id="lbl-ft-to">Credit To Account / Beneficiary <span class="req-star">*</span></label>
+                    <label class="form-label" id="lbl-ft-to">Credit To Beneficiary <span class="req-star">*</span></label>
                     <div id="dd-ft-to"></div>
                     <div class="field-error" id="err-ft-to"></div>
                   </div>
@@ -3257,7 +3688,7 @@
 
                   <div class="form-group">
                     <label class="form-label" for="ft-purpose">Payment Purpose / Remarks <span class="req-star">*</span></label>
-                    <input type="text" id="ft-purpose" class="form-control" maxlength="50" placeholder="e.g. Family Maintenance / Rent / Invoice" required />
+                    <input type="text" id="ft-purpose" class="form-control" maxlength="50" placeholder="e.g. Family Maintenance / Rent / Mobile Pay" required />
                     <span class="form-hint">Appears in your statement narration</span>
                     <div class="field-error" id="err-ft-purpose"></div>
                   </div>
@@ -3282,56 +3713,49 @@
 
         const fromDd = createGovernmentDropdown(host.querySelector('#dd-ft-from'), {
           id: 'ft-from',
-          label: 'Debit From Account',
+          label: 'Debit From Savings Account',
           allowClear: false,
-          searchable: true,
-          value: appState.accounts[0].id,
-          options: appState.accounts.map(a => ({
-            value: a.id,
-            label: `${a.maskedNumber} (${a.shortType})`,
-            meta: formatINR(a.availableBalance)
-          }))
+          searchable: false,
+          value: primary.id,
+          options: [
+            {
+              value: primary.id,
+              label: `${primary.maskedNumber} (${primary.shortType})`,
+              meta: formatINR(primary.availableBalance)
+            }
+          ]
         });
 
         let toDd = null;
         function rebuildTargetDropdown(mode) {
-          let opts = [];
-          if (mode === 'own') {
-            opts = appState.accounts.map(a => ({
-              value: a.id,
-              label: `${a.maskedNumber} — ${a.shortType}`,
-              meta: formatINR(a.availableBalance)
-            }));
-          } else if (mode === 'within') {
-            opts = appState.beneficiaries
+          const opts = mode === 'within'
+            ? appState.beneficiaries
               .filter(b => b.bank === 'State Bank of India')
               .map(b => ({
                 value: b.id,
                 label: `${b.name} (${b.accountMasked})`,
                 meta: b.ifsc
-              }));
-          } else {
-            opts = appState.beneficiaries
+              }))
+            : appState.beneficiaries
               .filter(b => b.bank !== 'State Bank of India')
               .map(b => ({
                 value: b.id,
                 label: `${b.name} — ${b.bank} (${b.accountMasked})`,
                 meta: b.ifsc
               }));
-          }
 
           toDd = createGovernmentDropdown(host.querySelector('#dd-ft-to'), {
             id: 'ft-to',
-            label: 'Target Beneficiary or Account',
-            placeholder: '-- Select Destination Account / Beneficiary --',
+            label: 'Target Beneficiary',
+            placeholder: '-- Select Destination Beneficiary --',
             allowClear: true,
             searchable: true,
-            value: opts.length > 0 ? (mode === 'own' && opts[1] ? opts[1].value : opts[0].value) : '',
+            value: opts.length > 0 ? opts[0].value : '',
             options: opts
           });
         }
 
-        rebuildTargetDropdown('own');
+        rebuildTargetDropdown('within');
 
         host.querySelectorAll('input[name="ft_mode"]').forEach(r => {
           r.addEventListener('change', () => {
@@ -3367,14 +3791,11 @@
             isValid = false;
           }
           if (!toId) {
-            errTo.textContent = 'Please select a destination account or beneficiary.';
-            isValid = false;
-          } else if (mode === 'own' && fromId === toId) {
-            errTo.textContent = 'Source and destination accounts cannot be identical.';
+            errTo.textContent = 'Please select a destination beneficiary.';
             isValid = false;
           }
 
-          const srcAcct = appState.accounts.find(a => a.id === fromId);
+          const srcAcct = getPrimaryAccount();
           if (isNaN(amtVal) || amtVal < 1 || amtVal > 500000) {
             errAmt.textContent = 'Enter a valid transfer amount between INR 1.00 and INR 5,00,000.00.';
             isValid = false;
@@ -3399,16 +3820,9 @@
 
           const reviewBtn = host.querySelector('#btn-ft-review');
           executeWithButtonLoader(reviewBtn, () => {
-            let destLabel = '';
-            let destIfsc = 'SBIN0000412';
-            if (mode === 'own') {
-              const dstAcct = appState.accounts.find(a => a.id === toId);
-              destLabel = `${dstAcct.maskedNumber} (${dstAcct.shortType})`;
-            } else {
-              const ben = appState.beneficiaries.find(b => b.id === toId);
-              destLabel = `${ben.name} (${ben.bank} - ${ben.accountMasked})`;
-              destIfsc = ben.ifsc;
-            }
+            const ben = appState.beneficiaries.find(b => b.id === toId);
+            const destLabel = `${ben.name} (${ben.bank} - ${ben.accountMasked})`;
+            const destIfsc = ben.ifsc;
 
             openModal({
               title: 'Review Fund Transfer Particulars',
@@ -3423,7 +3837,7 @@
                 </div>
                 <table class="kv-table">
                   <tbody>
-                    <tr><th>Transfer Type</th><td>${mode === 'own' ? 'Own Account Transfer' : (mode === 'within' ? 'Within SBI Transfer' : 'Inter-Bank NEFT / IMPS Transfer')}</td></tr>
+                    <tr><th>Transfer Type</th><td>${mode === 'within' ? 'Within SBI Transfer' : 'Inter-Bank NEFT / IMPS Transfer'}</td></tr>
                     <tr><th>Debit Account</th><td><strong>${escapeHTML(srcAcct.maskedNumber)}</strong> (${escapeHTML(srcAcct.shortType)})</td></tr>
                     <tr><th>Credit To</th><td><strong>${escapeHTML(destLabel)}</strong></td></tr>
                     <tr><th>Destination IFSC</th><td>${escapeHTML(destIfsc)}</td></tr>
@@ -3451,16 +3865,6 @@
                         closeModal();
                         showNotification('error', 'Transfer Failed', debitRes.error);
                         return;
-                      }
-
-                      if (mode === 'own') {
-                        recordTransaction({
-                          accountId: toId,
-                          type: 'Credit',
-                          amount: amtVal,
-                          narration: `TRF CR-FROM ${srcAcct.maskedNumber}-${purpose}`,
-                          category: 'Fund Transfer'
-                        });
                       }
 
                       showReceiptModal(debitRes.transaction, srcAcct, destLabel, destIfsc);
@@ -3642,7 +4046,11 @@
 
       /* --- 10D. PAYMENTS MODULE (UTILITY BILLS & RECHARGES) --- */
       function renderPayments(container) {
+        const primary = getPrimaryAccount();
         const billHistory = appState.transactions.filter(t => t.narration.includes('BILLPAY') || t.category === 'Bill Payment');
+        const defaultCat = (currentSubTab && currentSubTab !== 'paybill' && currentSubTab !== 'billhistory')
+          ? currentSubTab
+          : 'Electricity Bill (MSEDCL / Adani)';
 
         container.innerHTML = `
           <div class="grid-2">
@@ -3663,13 +4071,13 @@
                     </div>
 
                     <div class="form-group">
-                      <label class="form-label">Debit Account <span class="req-star">*</span></label>
+                      <label class="form-label">Debit Savings Account <span class="req-star">*</span></label>
                       <div id="dd-bill-acct"></div>
                     </div>
 
                     <div class="form-group">
-                      <label class="form-label" for="bill-consumer-no">Consumer / Subscriber ID <span class="req-star">*</span></label>
-                      <input type="text" id="bill-consumer-no" class="form-control" placeholder="e.g. MH-04-8829104" maxlength="24" />
+                      <label class="form-label" for="bill-consumer-no">Consumer / Mobile / Subscriber ID <span class="req-star">*</span></label>
+                      <input type="text" id="bill-consumer-no" class="form-control" placeholder="e.g. MH-04-8829104 or 98XXXXXX10" maxlength="24" />
                       <div class="field-error" id="err-bill-consumer"></div>
                     </div>
 
@@ -3730,7 +4138,7 @@
         const catDd = createGovernmentDropdown(container.querySelector('#dd-bill-cat'), {
           id: 'bill-cat',
           label: 'Biller Category',
-          value: 'Electricity Bill (MSEDCL / Adani)',
+          value: defaultCat,
           allowClear: false,
           options: [
             { value: 'Electricity Bill (MSEDCL / Adani)', label: 'Electricity Bill', meta: 'Utility' },
@@ -3743,15 +4151,17 @@
 
         const acctDd = createGovernmentDropdown(container.querySelector('#dd-bill-acct'), {
           id: 'bill-acct',
-          label: 'Debit Account',
-          value: getPrimaryAccount().id,
+          label: 'Debit Savings Account',
+          value: primary.id,
           allowClear: false,
           searchable: false,
-          options: appState.accounts.map(a => ({
-            value: a.id,
-            label: `${a.maskedNumber} (${a.shortType})`,
-            meta: formatINR(a.availableBalance)
-          }))
+          options: [
+            {
+              value: primary.id,
+              label: `${primary.maskedNumber} (${primary.shortType})`,
+              meta: formatINR(primary.availableBalance)
+            }
+          ]
         });
 
         const form = container.querySelector('#bill-payment-form');
@@ -3962,7 +4372,7 @@
                     <tbody>
                       <tr><th>Card Number (Masked)</th><td><strong>${escapeHTML(card.maskedNumber)}</strong></td></tr>
                       <tr><th>Card Variant</th><td>${escapeHTML(card.cardType)}</td></tr>
-                      <tr><th>Linked Primary Account</th><td>${escapeHTML(card.linkedAccount)}</td></tr>
+                      <tr><th>Linked Savings Account</th><td>${escapeHTML(card.linkedAccount)}</td></tr>
                       <tr><th>Embossed Name</th><td>${escapeHTML(appState.customer.name.toUpperCase())}</td></tr>
                       <tr><th>Valid Thru</th><td>${escapeHTML(card.validThru)}</td></tr>
                       <tr><th>Card Status</th><td><span class="status-pill status-active">${escapeHTML(card.status)}</span></td></tr>
@@ -4019,9 +4429,9 @@
         });
       }
 
-      /* --- 10G. STATEMENTS MODULE (SEARCH, FILTER, SORT, PAGINATION, CSV & PRINT) --- */
+      /* --- 10G. STATEMENTS MODULE (SHOWS FULL STATEMENT IMMEDIATELY IN STATEMENT TAB) --- */
       function renderStatements(container) {
-        let filterAccount = getPrimaryAccount().id;
+        const primary = getPrimaryAccount();
         let filterType = 'ALL';
         let filterSearch = '';
         let dateFrom = '';
@@ -4029,30 +4439,36 @@
         let sortField = 'date';
         let sortDir = 'desc';
         let page = 1;
-        const pageSize = appState.preferences.rowsPerPage || 8;
+        const pageSize = appState.preferences.rowsPerPage || 10;
 
         container.innerHTML = `
           <section class="portal-panel" aria-labelledby="stmt-heading">
             <div class="panel-header navy">
               <h2 class="panel-title" id="stmt-heading">
                 <svg width="15" height="15" aria-hidden="true"><use href="#ico-statements"></use></svg>
-                Account Statement &amp; Transaction Ledger
+                Savings Account Statement (${escapeHTML(primary.maskedNumber)})
               </h2>
-              <div style="display:flex; gap:6px;" class="no-print">
+              <div style="display:flex; gap:6px; flex-wrap:wrap;" class="no-print">
                 <button type="button" class="btn btn-sm" id="stmt-add-txn">+ Add Transaction</button>
-                <button type="button" class="btn btn-sm" id="stmt-export-csv">Download CSV Statement</button>
-                <button type="button" class="btn btn-sm" id="stmt-print-btn">Print Statement</button>
+                <button type="button" class="btn btn-sm" id="stmt-export-csv">Download CSV</button>
+                <button type="button" class="btn btn-sm" id="stmt-print-btn">Print</button>
               </div>
             </div>
             <div class="panel-body">
+              <div style="background:#f2f5fa; border:1px solid #b4bfcc; padding:8px 10px; margin-bottom:12px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font-size:12.5px;">
+                <span>Account Holder: <strong>${escapeHTML(appState.customer.name)}</strong></span>
+                <span>Account Number: <strong>${escapeHTML(primary.maskedNumber)}</strong></span>
+                <span>Current A/C Balance: <strong style="color:#1e4287;">${appState.preferences.hideBalance ? 'INR XX,XXX.XX' : formatINR(primary.availableBalance)}</strong></span>
+              </div>
+
               <div class="form-grid" style="margin-bottom:12px;">
-                <div class="form-group">
-                  <label class="form-label">Select Account</label>
-                  <div id="dd-stmt-acct"></div>
-                </div>
                 <div class="form-group">
                   <label class="form-label">Transaction Type</label>
                   <div id="dd-stmt-type"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="stmt-search">Search Narration or Reference No.</label>
+                  <input type="search" id="stmt-search" class="form-control" placeholder="Type keywords (e.g. NEFT, BILLPAY, SALARY)..." />
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="stmt-date-from">From Date</label>
@@ -4062,33 +4478,12 @@
                   <label class="form-label" for="stmt-date-to">To Date</label>
                   <input type="date" id="stmt-date-to" class="form-control" />
                 </div>
-                <div class="form-group full-width">
-                  <label class="form-label" for="stmt-search">Search Narration, Reference Number, or Transaction ID</label>
-                  <input type="search" id="stmt-search" class="form-control" placeholder="Type keywords (e.g. NEFT, BILLPAY, SALARY, TXN)..." />
-                </div>
               </div>
 
               <div id="stmt-table-mount"></div>
             </div>
           </section>
         `;
-
-        createGovernmentDropdown(container.querySelector('#dd-stmt-acct'), {
-          id: 'stmt-acct',
-          label: 'Statement Account',
-          value: filterAccount,
-          allowClear: false,
-          searchable: false,
-          options: [
-            { value: 'ALL', label: 'All Accounts (Consolidated)' },
-            ...appState.accounts.map(a => ({
-              value: a.id,
-              label: `${a.maskedNumber} (${a.shortType})`,
-              meta: formatINR(a.availableBalance)
-            }))
-          ],
-          onChange: (val) => { filterAccount = val; page = 1; renderStatementTable(); }
-        });
 
         createGovernmentDropdown(container.querySelector('#dd-stmt-type'), {
           id: 'stmt-type',
@@ -4122,7 +4517,7 @@
               ...rows.map(r => [
                 r.date,
                 r.id,
-                r.accountId,
+                primary.maskedNumber,
                 `"${r.narration.replace(/"/g, '""')}"`,
                 r.refNo,
                 r.type,
@@ -4146,7 +4541,6 @@
         function getFilteredSortedTxns() {
           return appState.transactions
             .filter(t => {
-              if (filterAccount !== 'ALL' && t.accountId !== filterAccount) return false;
               if (filterType !== 'ALL' && t.type !== filterType) return false;
               if (dateFrom && t.date < dateFrom) return false;
               if (dateTo && t.date > dateTo) return false;
@@ -4187,8 +4581,7 @@
                   <tr>
                     <th class="sortable" tabindex="0" data-sort="date">Date ${sortIcon('date')}</th>
                     <th>Transaction ID</th>
-                    <th>Account</th>
-                    <th class="sortable" tabindex="0" data-sort="narration">Narration ${sortIcon('narration')}</th>
+                    <th class="sortable" tabindex="0" data-sort="narration">Narration / Particulars ${sortIcon('narration')}</th>
                     <th>Reference No.</th>
                     <th class="sortable" tabindex="0" data-sort="type">Type ${sortIcon('type')}</th>
                     <th class="sortable num-col" tabindex="0" data-sort="amount">Amount (INR) ${sortIcon('amount')}</th>
@@ -4197,12 +4590,11 @@
                 </thead>
                 <tbody>
                   ${slice.length === 0
-                    ? `<tr><td colspan="8" style="text-align:center; padding:16px; color:#667385;">No statement transactions match the selected filter criteria.</td></tr>`
+                    ? `<tr><td colspan="7" style="text-align:center; padding:16px; color:#667385;">No statement transactions match the selected filter criteria.</td></tr>`
                     : slice.map(t => `
                       <tr>
                         <td style="white-space:nowrap;">${formatDateDisplay(t.date)}</td>
                         <td style="white-space:nowrap;">${escapeHTML(t.id)}</td>
-                        <td style="white-space:nowrap;">${escapeHTML(t.accountId)}</td>
                         <td>${escapeHTML(t.narration)}</td>
                         <td style="white-space:nowrap;">${escapeHTML(t.refNo)}</td>
                         <td><span class="status-pill ${t.type === 'Credit' ? 'status-active' : 'status-pending'}">${escapeHTML(t.type)}</span></td>
@@ -4254,6 +4646,7 @@
 
       /* --- 10H. SERVICES MODULE --- */
       function renderServices(container) {
+        const primary = getPrimaryAccount();
         container.innerHTML = `
           <div class="grid-2">
             <section class="portal-panel" aria-labelledby="srv-req-heading">
@@ -4271,8 +4664,8 @@
                       <div id="dd-srv-type"></div>
                     </div>
                     <div class="form-group full-width">
-                      <label class="form-label">Applicable Account <span class="req-star">*</span></label>
-                      <div id="dd-srv-acct"></div>
+                      <label class="form-label">Applicable Savings Account</label>
+                      <input type="text" class="form-control" value="${escapeHTML(primary.maskedNumber)} (${escapeHTML(primary.shortType)})" disabled />
                     </div>
                     <div class="form-group full-width">
                       <label class="form-label" for="srv-remarks">Request Remarks / Delivery Preference <span class="req-star">*</span></label>
@@ -4351,18 +4744,6 @@
           ]
         });
 
-        const srvAcctDd = createGovernmentDropdown(container.querySelector('#dd-srv-acct'), {
-          id: 'srv-acct',
-          label: 'Applicable Account',
-          value: getPrimaryAccount().id,
-          allowClear: false,
-          searchable: false,
-          options: appState.accounts.map(a => ({
-            value: a.id,
-            label: `${a.maskedNumber} (${a.shortType})`
-          }))
-        });
-
         container.querySelector('#service-req-form').addEventListener('submit', (e) => {
           e.preventDefault();
           const errEl = container.querySelector('#err-srv-remarks');
@@ -4379,7 +4760,7 @@
               reqId: newId,
               date: '2026-12-09',
               category: srvTypeDd.getValue(),
-              description: `${remarks} [${srvAcctDd.getValue()}]`,
+              description: `${remarks} [${primary.maskedNumber}]`,
               status: 'Submitted'
             });
             saveState();
@@ -4389,7 +4770,7 @@
         });
       }
 
-      /* --- 10I. PROFILE MODULE (INCLUDES EDITABLE CUSTOMER NAME) --- */
+      /* --- 10I. PROFILE MODULE (EDIT CUSTOMER NAME INSIDE PROFILE) --- */
       function renderProfile(container) {
         container.innerHTML = `
           <div class="grid-2">
@@ -4420,7 +4801,7 @@
                     </tbody>
                   </table>
                   <div class="btn-row">
-                    <button type="submit" class="btn btn-primary" id="btn-save-cust-name">Update Customer Name</button>
+                    <button type="submit" class="btn btn-primary" id="btn-save-cust-name">Edit / Save Customer Name</button>
                   </div>
                 </form>
               </div>
@@ -4434,13 +4815,9 @@
                 <form id="profile-pref-form">
                   <div class="form-grid">
                     <div class="form-group full-width">
-                      <label class="form-label">Primary Display Account</label>
-                      <div id="dd-prof-default-acct"></div>
-                    </div>
-                    <div class="form-group full-width">
                       <label class="form-label">Communication &amp; Privacy Toggles</label>
                       <div class="checkbox-group" style="flex-direction:column; gap:8px;">
-                        <label class="choice-label"><input type="checkbox" id="pref-hide-bal" ${appState.preferences.hideBalance ? 'checked' : ''} /> Mask Account Balance by Default in Header &amp; Tables</label>
+                        <label class="choice-label"><input type="checkbox" id="pref-hide-bal" ${appState.preferences.hideBalance ? 'checked' : ''} /> Mask Account Balance by Default</label>
                         <label class="choice-label"><input type="checkbox" id="pref-sms" ${appState.preferences.smsAlerts ? 'checked' : ''} /> SMS Transaction Alerts</label>
                         <label class="choice-label"><input type="checkbox" id="pref-email" ${appState.preferences.emailStatements ? 'checked' : ''} /> Monthly Electronic Statement Subscription</label>
                       </div>
@@ -4471,26 +4848,13 @@
             appState.cards[0].holderName = newName.toUpperCase();
             saveState();
             updateHeaderSummary();
-            showNotification('success', 'Customer Name Saved', `Customer name updated to "${newName}".`);
+            showNotification('success', 'Customer Name Updated', `Customer name updated to "${newName}".`);
           }, 220);
-        });
-
-        const defAcctDd = createGovernmentDropdown(container.querySelector('#dd-prof-default-acct'), {
-          id: 'prof-acct',
-          label: 'Primary Display Account',
-          value: appState.preferences.defaultAccountId,
-          allowClear: false,
-          searchable: false,
-          options: appState.accounts.map(a => ({
-            value: a.id,
-            label: `${a.maskedNumber} — ${a.type}`
-          }))
         });
 
         container.querySelector('#profile-pref-form').addEventListener('submit', (e) => {
           e.preventDefault();
           executeWithButtonLoader(container.querySelector('#btn-save-prefs'), () => {
-            appState.preferences.defaultAccountId = defAcctDd.getValue();
             appState.preferences.hideBalance = container.querySelector('#pref-hide-bal').checked;
             appState.preferences.smsAlerts = container.querySelector('#pref-sms').checked;
             appState.preferences.emailStatements = container.querySelector('#pref-email').checked;
@@ -4542,11 +4906,11 @@
         const faqs = [
           {
             q: 'How do I add a transaction and see it reflect in A/C Balance and Statement?',
-            a: 'Use the "+ Add Transaction" button on the Dashboard or Statements page, or submit a Fund Transfer or Bill Payment. Every Credit or Debit immediately updates the top A/C Balance bar and appears in the Statements ledger.'
+            a: 'Use the "+ Add Transaction" or "+ Make Transaction" button on the Dashboard or Statements page, or submit a Fund Transfer or Bill Payment. Every Credit or Debit immediately updates the A/C Balance and appears in the Statements ledger.'
           },
           {
             q: 'How do I edit the Customer Name or update my 6-digit MPIN?',
-            a: 'Click "Edit" next to your name in the top header bar or visit the Profile tab to update your Customer Name or set a new 6-digit login MPIN.'
+            a: 'Visit the Profile tab (or tap your initials in the top right on mobile) to edit your Customer Name or set a new 6-digit login MPIN.'
           },
           {
             q: 'How do I operate the searchable dropdowns using only a keyboard?',
@@ -4612,7 +4976,7 @@
                 <table class="kv-table">
                   <tbody>
                     <tr><th>Application Name</th><td>Yono SBI</td></tr>
-                    <tr><th>Version &amp; Build</th><td>Version 1.0 | Build 09.12.26.04.40.PO</td></tr>
+                    <tr><th>Version &amp; Build</th><td>Version 1.0 | Build 09.12.26.04.55.p</td></tr>
                     <tr><th>Customer Support Helpline</th><td>1800-1234 / 1800-2100 (24x7 Toll-Free)</td></tr>
                     <tr><th>Accessibility Standard</th><td>Full Keyboard Operability, ARIA Live Regions, Focus Trapping, High Contrast</td></tr>
                   </tbody>
@@ -4632,7 +4996,7 @@
       }
 
       /* ======================================================================
-         MODULE 11: NAVIGATION ROUTING & MOBILE MENU CONTROLLER
+         MODULE 11: NAVIGATION ROUTING, MOBILE DRAWER & BOTTOM BAR CONTROLLER
          ====================================================================== */
       const ROUTE_TITLES = {
         dashboard: 'Dashboard',
@@ -4647,12 +5011,62 @@
         help: 'Help & Support'
       };
 
+      const ROUTE_ICONS = {
+        dashboard: '#ico-dashboard',
+        accounts: '#ico-accounts',
+        transfer: '#ico-transfer',
+        payments: '#ico-payments',
+        deposits: '#ico-deposits',
+        cards: '#ico-cards',
+        services: '#ico-services',
+        statements: '#ico-statements',
+        profile: '#ico-profile',
+        help: '#ico-help'
+      };
+
+      function closeMobileDrawer() {
+        const drawerBackdrop = document.getElementById('mobile-drawer-backdrop');
+        const openBtn = document.getElementById('btn-mobile-drawer-open');
+        if (drawerBackdrop) drawerBackdrop.classList.remove('open');
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      function openMobileDrawer() {
+        const drawerBackdrop = document.getElementById('mobile-drawer-backdrop');
+        const openBtn = document.getElementById('btn-mobile-drawer-open');
+        const listEl = document.getElementById('mobile-drawer-list');
+        if (!drawerBackdrop || !listEl) return;
+
+        listEl.innerHTML = Object.keys(ROUTE_TITLES).map(routeKey => `
+          <li>
+            <button type="button" class="mobile-drawer-btn ${currentRoute === routeKey ? 'active' : ''}" data-drawer-route="${routeKey}">
+              <svg width="16" height="16" aria-hidden="true"><use href="${ROUTE_ICONS[routeKey]}"></use></svg>
+              <span>${escapeHTML(ROUTE_TITLES[routeKey])}</span>
+            </button>
+          </li>
+        `).join('');
+
+        listEl.querySelectorAll('[data-drawer-route]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = btn.dataset.drawerRoute;
+            closeMobileDrawer();
+            navigateTo(target);
+          });
+        });
+
+        drawerBackdrop.classList.add('open');
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+        const closeBtn = document.getElementById('btn-mobile-drawer-close');
+        if (closeBtn) closeBtn.focus();
+      }
+
       function navigateTo(route, subTab = '') {
         if (!ROUTE_TITLES[route]) route = 'dashboard';
         currentRoute = route;
         currentSubTab = subTab;
         dropdownRegistry = [];
 
+        // Desktop nav highlight
         document.querySelectorAll('.nav-item').forEach(item => {
           const isMatch = item.dataset.nav === route;
           item.classList.toggle('active', isMatch);
@@ -4664,22 +5078,23 @@
           }
         });
 
-        const navList = document.getElementById('primary-nav-list');
-        const mobileBtn = document.getElementById('btn-mobile-menu');
-        if (navList && mobileBtn) {
-          navList.classList.remove('mobile-open');
-          mobileBtn.setAttribute('aria-expanded', 'false');
-        }
+        // Mobile bottom bar highlight
+        document.querySelectorAll('.mob-btm-item').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.mobRoute === route);
+        });
+
+        closeMobileDrawer();
 
         const label = ROUTE_TITLES[route];
-        document.getElementById('breadcrumb-current').textContent = label;
-        document.getElementById('mobile-active-title').textContent = `Menu: ${label}`;
+        const bcEl = document.getElementById('breadcrumb-current');
+        if (bcEl) bcEl.textContent = label;
 
         renderCurrentRoute();
       }
 
       function renderCurrentRoute() {
         const main = document.getElementById('main-content');
+        if (!main) return;
         main.innerHTML = '';
         switch (currentRoute) {
           case 'dashboard': renderDashboard(main); break;
@@ -4694,6 +5109,23 @@
           case 'help': renderHelp(main); break;
           default: renderDashboard(main);
         }
+      }
+
+      function openQrScannerModal() {
+        openModal({
+          title: 'Scan QR Code — UPI / Merchant Payment',
+          bodyHTML: `
+            <div style="border:2px dashed #1e4287; background:#f2f5fa; padding:22px 14px; text-align:center; margin-bottom:12px;">
+              <svg width="48" height="48" style="color:#162b52; margin-bottom:8px;" aria-hidden="true"><use href="#ico-qr"></use></svg>
+              <div style="font-weight:bold; color:#162b52; font-size:13.5px;">QR Code Scanner Ready</div>
+              <div style="font-size:12px; color:#4a5568; margin-top:4px;">Align any BharatQR or UPI QR code inside the frame, or proceed to Fund Transfer / Bill Payment.</div>
+            </div>
+          `,
+          buttons: [
+            { label: 'Pay Beneficiary', primary: true, onClick: () => { closeModal(); navigateTo('transfer'); } },
+            { label: 'Close', onClick: () => closeModal() }
+          ]
+        });
       }
 
       function confirmResetAccountData() {
@@ -4764,16 +5196,24 @@
           renderCurrentRoute();
         });
 
-        document.getElementById('btn-quick-edit-name').addEventListener('click', openEditCustomerNameModal);
         document.getElementById('btn-portal-logout').addEventListener('click', logoutPortal);
+        document.getElementById('btn-mob-logout').addEventListener('click', logoutPortal);
+        document.getElementById('btn-mob-initials').addEventListener('click', () => navigateTo('profile'));
 
-        const mobileMenuBtn = document.getElementById('btn-mobile-menu');
-        const navList = document.getElementById('primary-nav-list');
-        mobileMenuBtn.addEventListener('click', () => {
-          const open = navList.classList.toggle('mobile-open');
-          mobileMenuBtn.setAttribute('aria-expanded', String(open));
+        // Mobile Drawer triggers (Cleanly wired with zero errors)
+        document.getElementById('btn-mobile-drawer-open').addEventListener('click', openMobileDrawer);
+        document.getElementById('btn-mobile-drawer-close').addEventListener('click', closeMobileDrawer);
+        document.getElementById('mobile-drawer-backdrop').addEventListener('click', (e) => {
+          if (e.target.id === 'mobile-drawer-backdrop') closeMobileDrawer();
         });
 
+        // Mobile Bottom Bar triggers
+        document.querySelectorAll('.mob-btm-item').forEach(btn => {
+          btn.addEventListener('click', () => navigateTo(btn.dataset.mobRoute));
+        });
+        document.getElementById('btn-mob-qr-scanner').addEventListener('click', openQrScannerModal);
+
+        // Desktop Top Navigation & Submenus
         const topNavButtons = Array.from(document.querySelectorAll('.nav-btn'));
         topNavButtons.forEach((btn, idx) => {
           btn.addEventListener('click', () => {
